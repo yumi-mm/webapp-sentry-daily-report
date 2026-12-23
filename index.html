@@ -194,7 +194,7 @@
             </div>
           </div>
           <div>
-            <div class="sub" style="margin-bottom:8px">Crash Free（%）· 鼠标悬停查看数值</div>
+            <div class="sub" style="margin-bottom:8px">Crash（%）· 鼠标悬停查看数值</div>
             <div class="chart-wrap">
               <canvas id="healthChart" width="640" height="240"></canvas>
               <div class="chart-tip" id="healthTip"></div>
@@ -216,7 +216,7 @@
               <option value="lcp">LCP P75</option>
               <option value="vitals">其他 Web Vitals</option>
               <option value="fr">Failure Rate</option>
-              <option value="health">Crash Free</option>
+              <option value="health">Crash</option>
               <option value="errors">错误</option>
             </select>
           </label>
@@ -251,7 +251,7 @@
         每天 11:00（北京时间）自动统计前一天 00:00–24:00（UTC+8）。若周末没开电脑，下次开机或下次 11:00 会自动补跑漏掉的日期。<br />
         LCP / FCP / CLS / INP / TTFB：spans · <code>p75(measurements.*)</code> · <code>has:measurements.*</code>；视频聊 transaction 为 <code>/videoChat</code>。<br />
         Failure Rate：Overview 口径，根事务 <code>is_transaction:true</code> · <code>failure_rate()</code>。<br />
-        Crash Free Sessions / Users：Release Health sessions API，项目级。<br />
+        Crash Sessions / Users：由 Release Health 的 Crash Free 换算，数值 = 1 − Crash Free，项目级。<br />
         错误：errors 数据集的事件数、影响用户、issue 数，以及当天 Top 10 issue。<br />
         数据明细支持按日期筛选、勾选曲线指标，以及导出当前筛选结果为 Excel。
       </div>
@@ -281,8 +281,8 @@
       { key: "fr_live", label: "liveRoom 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/live/liveRoom"]?.rate) },
       { key: "fr_video", label: "videoChat 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/videoChat"]?.rate) },
       { key: "fr_recharge", label: "recharge 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/recharge"]?.rate) },
-      { key: "cfs", label: "Crash Free Sessions", group: "health", fmt: (r) => fmtPct(r.health?.crash_free_sessions, 3) },
-      { key: "cfu", label: "Crash Free Users", group: "health", fmt: (r) => fmtPct(r.health?.crash_free_users, 2) },
+      { key: "cfs", label: "Crash Sessions", group: "health", fmt: (r) => fmtPct(crashRate(r.health?.crash_free_sessions), 3) },
+      { key: "cfu", label: "Crash Users", group: "health", fmt: (r) => fmtPct(crashRate(r.health?.crash_free_users), 2) },
       { key: "sessions", label: "Sessions", group: "health", fmt: (r) => fmtN(r.health?.sessions) },
       { key: "users", label: "Users", group: "health", fmt: (r) => fmtN(r.health?.users) },
       { key: "fcp_overall", label: "整体 FCP", group: "vitals", fmt: (r) => fmtSec(r.vitals?.fcp?.overall?.p75) },
@@ -302,8 +302,8 @@
       { key: "fr_live", group: "fr", name: "liveRoom 失败率", color: "#3dd68c", suffix: "%", value: (r) => r.failure_rate?.["/live/liveRoom"]?.rate != null ? r.failure_rate["/live/liveRoom"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
       { key: "fr_video", group: "fr", name: "videoChat 失败率", color: "#f07178", suffix: "%", value: (r) => r.failure_rate?.["/videoChat"]?.rate != null ? r.failure_rate["/videoChat"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
       { key: "fr_recharge", group: "fr", name: "recharge 失败率", color: "#f5c542", suffix: "%", value: (r) => r.failure_rate?.["/recharge"]?.rate != null ? r.failure_rate["/recharge"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
-      { key: "cfs", group: "health", name: "Crash Free Sessions", color: "#3dd68c", suffix: "%", value: (r) => r.health?.crash_free_sessions != null ? r.health.crash_free_sessions * 100 : null, format: (v) => v.toFixed(3) + "%" },
-      { key: "cfu", group: "health", name: "Crash Free Users", color: "#5b9fd4", suffix: "%", value: (r) => r.health?.crash_free_users != null ? r.health.crash_free_users * 100 : null, format: (v) => v.toFixed(2) + "%" },
+      { key: "cfs", group: "health", name: "Crash Sessions", color: "#3dd68c", suffix: "%", value: (r) => crashRate(r.health?.crash_free_sessions) != null ? crashRate(r.health.crash_free_sessions) * 100 : null, format: (v) => v.toFixed(3) + "%" },
+      { key: "cfu", group: "health", name: "Crash Users", color: "#5b9fd4", suffix: "%", value: (r) => crashRate(r.health?.crash_free_users) != null ? crashRate(r.health.crash_free_users) * 100 : null, format: (v) => v.toFixed(2) + "%" },
       { key: "fcp_overall", group: "vitals", name: "整体 FCP", color: "#5b9fd4", suffix: "ms", value: (r) => r.vitals?.fcp?.overall?.p75 != null ? r.vitals.fcp.overall.p75 : null, format: (v) => Math.round(v) + "ms" },
       { key: "cls_overall", group: "vitals", name: "整体 CLS", color: "#3dd68c", suffix: "", value: (r) => r.vitals?.cls?.overall?.p75 != null ? r.vitals.cls.overall.p75 : null, format: (v) => v.toFixed(3) },
       { key: "inp_overall", group: "vitals", name: "整体 INP", color: "#f5c542", suffix: "ms", value: (r) => r.vitals?.inp?.overall?.p75 != null ? r.vitals.inp.overall.p75 : null, format: (v) => Math.round(v) + "ms" },
@@ -371,10 +371,14 @@
     function esc(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
-    function healthTone(x) {
+    function crashRate(x) {
+      if (x == null) return null;
+      return 1 - x;
+    }
+    function crashTone(x) {
       if (x == null) return "";
-      if (x >= 0.995) return "good";
-      if (x >= 0.98) return "warn";
+      if (x <= 0.005) return "good";
+      if (x <= 0.02) return "warn";
       return "bad";
     }
 
@@ -596,11 +600,11 @@
         <div class="card"><div class="label">首页 Failure Rate</div>
           <div class="value">${fmtPct(fr["/"]?.rate)}</div>
           <div class="hint">事务 ${fmtN(fr["/"]?.count)}</div></div>
-        <div class="card"><div class="label">Crash Free Sessions</div>
-          <div class="value ${healthTone(health.crash_free_sessions)}">${fmtPct(health.crash_free_sessions, 3)}</div>
+        <div class="card"><div class="label">Crash Sessions</div>
+          <div class="value ${crashTone(crashRate(health.crash_free_sessions))}">${fmtPct(crashRate(health.crash_free_sessions), 3)}</div>
           <div class="hint">Sessions ${fmtN(health.sessions)}</div></div>
-        <div class="card"><div class="label">Crash Free Users</div>
-          <div class="value ${healthTone(health.crash_free_users)}">${fmtPct(health.crash_free_users, 2)}</div>
+        <div class="card"><div class="label">Crash Users</div>
+          <div class="value ${crashTone(crashRate(health.crash_free_users))}">${fmtPct(crashRate(health.crash_free_users), 2)}</div>
           <div class="hint">Users ${fmtN(health.users)}</div></div>
         <div class="card"><div class="label">整体 INP P75</div>
           <div class="value ${vitalTone("inp", vitals.inp?.overall?.p75)}">${fmtMsShort(vitals.inp?.overall?.p75)}</div>
@@ -658,15 +662,10 @@
         { name: "liveRoom", color: "#f5c542", data: recent.map((d) => d.lcp?.["/live/liveRoom"]?.p75_ms != null ? d.lcp["/live/liveRoom"].p75_ms / 1000 : null) },
         { name: "videoChat", color: "#f07178", data: recent.map((d) => d.lcp?.["/videoChat"]?.p75_ms != null ? d.lcp["/videoChat"].p75_ms / 1000 : null) },
       ], "s", null, null, (v) => v.toFixed(2) + "s");
-      const healthVals = recent.flatMap((d) => [
-        d.health?.crash_free_sessions != null ? d.health.crash_free_sessions * 100 : null,
-        d.health?.crash_free_users != null ? d.health.crash_free_users * 100 : null,
-      ]).filter((v) => v != null);
-      const healthMin = healthVals.length ? Math.max(0, Math.floor(Math.min(...healthVals) - 1)) : 96;
       renderChart("healthChart", "healthTip", labels, [
-        { name: "Sessions", color: "#3dd68c", data: recent.map((d) => d.health?.crash_free_sessions != null ? d.health.crash_free_sessions * 100 : null) },
-        { name: "Users", color: "#5b9fd4", data: recent.map((d) => d.health?.crash_free_users != null ? d.health.crash_free_users * 100 : null) },
-      ], "%", healthMin, 100, (v) => v.toFixed(3) + "%");
+        { name: "Sessions", color: "#3dd68c", data: recent.map((d) => crashRate(d.health?.crash_free_sessions) != null ? crashRate(d.health.crash_free_sessions) * 100 : null) },
+        { name: "Users", color: "#5b9fd4", data: recent.map((d) => crashRate(d.health?.crash_free_users) != null ? crashRate(d.health.crash_free_users) * 100 : null) },
+      ], "%", 0, null, (v) => v.toFixed(3) + "%");
     }
 
     function visibleCols() {
@@ -726,9 +725,7 @@
       const group = $("metricGroup").value;
       let yMin = null, yMax = null;
       if (group === "health" || (series.length && series.every((s) => s.name.startsWith("Crash")))) {
-        const vals = series.flatMap((s) => s.data.filter((v) => v != null));
-        yMin = vals.length ? Math.max(0, Math.floor(Math.min(...vals) - 1)) : 96;
-        yMax = 100;
+        yMin = 0;
       }
       renderChart(
         "detailChart",
