@@ -171,6 +171,10 @@
           <tbody id="frBody"></tbody>
         </table>
       </section>
+      <section class="card" id="httpCard" hidden>
+        <h2>HTTP 请求失败率和耗时</h2>
+        <div class="sub" id="httpSummary"></div>
+      </section>
       <section class="card" id="errorCard" hidden>
         <h2>错误与 Top Issue</h2>
         <div class="sub" id="errorSummary" style="margin-bottom:10px"></div>
@@ -218,6 +222,7 @@
               <option value="fr">Failure Rate</option>
               <option value="health">Crash</option>
               <option value="errors">错误</option>
+              <option value="http">HTTP</option>
             </select>
           </label>
           <button type="button" class="primary" id="queryBtn">查询</button>
@@ -251,6 +256,7 @@
         每天 11:00（北京时间）自动统计前一天 00:00–24:00（UTC+8）。若周末没开电脑，下次开机或下次 11:00 会自动补跑漏掉的日期。<br />
         LCP / FCP / CLS / INP / TTFB：spans · <code>p75(measurements.*)</code> · <code>has:measurements.*</code>；视频聊 transaction 为 <code>/videoChat</code>。<br />
         Failure Rate：Overview 口径，根事务 <code>is_transaction:true</code> · <code>failure_rate()</code>。<br />
+        HTTP：客户端请求 <code>span.op:http.client</code> 的失败率、P75 耗时和次数。<br />
         Crash Sessions / Users：由 Release Health 的 Crash Free 换算，数值 = 1 − Crash Free，项目级。<br />
         错误：errors 数据集的事件数、影响用户、issue 数，以及当天 Top 10 issue。<br />
         数据明细支持按日期筛选、勾选曲线指标，以及导出当前筛选结果为 Excel。
@@ -263,12 +269,20 @@
       ["/", "/"],
       ["/live/liveRoom", "/live/liveRoom"],
       ["/videoChat", "/VideoChat"],
+      ["/homePage", "/homePage"],
+      ["/message/list", "/message/list"],
+      ["/home", "/home"],
+      ["/message/detail", "/message/detail"],
     ];
     const FR_ROWS = [
       ["/", "/"],
       ["/live/liveRoom", "/live/liveRoom"],
       ["/videoChat", "/VideoChat"],
       ["/recharge", "/recharge"],
+      ["/homePage", "/homePage"],
+      ["/message/list", "/message/list"],
+      ["/home", "/home"],
+      ["/message/detail", "/message/detail"],
     ];
     const DETAIL_COLS = [
       { key: "date", label: "日期", group: "base", fmt: (r) => r.date },
@@ -277,10 +291,21 @@
       { key: "lcp_home", label: "/ LCP", group: "lcp", fmt: (r) => fmtSec(r.lcp?.["/"]?.p75_ms) },
       { key: "lcp_live", label: "liveRoom LCP", group: "lcp", fmt: (r) => fmtSec(r.lcp?.["/live/liveRoom"]?.p75_ms) },
       { key: "lcp_video", label: "videoChat LCP", group: "lcp", fmt: (r) => fmtSec(r.lcp?.["/videoChat"]?.p75_ms) },
+      { key: "lcp_homepage", label: "homePage LCP", group: "lcp", fmt: (r) => fmtSec(r.lcp?.["/homePage"]?.p75_ms) },
+      { key: "lcp_msglist", label: "message/list LCP", group: "lcp", fmt: (r) => fmtSec(r.lcp?.["/message/list"]?.p75_ms) },
+      { key: "lcp_home2", label: "home LCP", group: "lcp", fmt: (r) => fmtSec(r.lcp?.["/home"]?.p75_ms) },
+      { key: "lcp_msgdetail", label: "message/detail LCP", group: "lcp", fmt: (r) => fmtSec(r.lcp?.["/message/detail"]?.p75_ms) },
       { key: "fr_home", label: "/ 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/"]?.rate) },
       { key: "fr_live", label: "liveRoom 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/live/liveRoom"]?.rate) },
       { key: "fr_video", label: "videoChat 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/videoChat"]?.rate) },
       { key: "fr_recharge", label: "recharge 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/recharge"]?.rate) },
+      { key: "fr_homepage", label: "homePage 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/homePage"]?.rate) },
+      { key: "fr_msglist", label: "message/list 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/message/list"]?.rate) },
+      { key: "fr_home2", label: "home 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/home"]?.rate) },
+      { key: "fr_msgdetail", label: "message/detail 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/message/detail"]?.rate) },
+      { key: "http_fr", label: "HTTP 失败率", group: "http", fmt: (r) => fmtPct(r.http?.failure_rate) },
+      { key: "http_p75", label: "HTTP P75", group: "http", fmt: (r) => fmtMsShort(r.http?.p75_ms) },
+      { key: "http_count", label: "HTTP 次数", group: "http", fmt: (r) => fmtN(r.http?.count) },
       { key: "cfs", label: "Crash Sessions", group: "health", fmt: (r) => fmtPct(crashRate(r.health?.crash_free_sessions), 3) },
       { key: "cfu", label: "Crash Users", group: "health", fmt: (r) => fmtPct(crashRate(r.health?.crash_free_users), 2) },
       { key: "sessions", label: "Sessions", group: "health", fmt: (r) => fmtN(r.health?.sessions) },
@@ -298,10 +323,20 @@
       { key: "lcp_home", group: "lcp", name: "/ LCP", color: "#3dd68c", suffix: "s", value: (r) => r.lcp?.["/"]?.p75_ms != null ? r.lcp["/"].p75_ms / 1000 : null, format: (v) => v.toFixed(2) + "s" },
       { key: "lcp_live", group: "lcp", name: "liveRoom LCP", color: "#f5c542", suffix: "s", value: (r) => r.lcp?.["/live/liveRoom"]?.p75_ms != null ? r.lcp["/live/liveRoom"].p75_ms / 1000 : null, format: (v) => v.toFixed(2) + "s" },
       { key: "lcp_video", group: "lcp", name: "videoChat LCP", color: "#f07178", suffix: "s", value: (r) => r.lcp?.["/videoChat"]?.p75_ms != null ? r.lcp["/videoChat"].p75_ms / 1000 : null, format: (v) => v.toFixed(2) + "s" },
+      { key: "lcp_homepage", group: "lcp", name: "homePage LCP", color: "#8ea0b5", suffix: "s", value: (r) => r.lcp?.["/homePage"]?.p75_ms != null ? r.lcp["/homePage"].p75_ms / 1000 : null, format: (v) => v.toFixed(2) + "s" },
+      { key: "lcp_msglist", group: "lcp", name: "message/list LCP", color: "#c792ea", suffix: "s", value: (r) => r.lcp?.["/message/list"]?.p75_ms != null ? r.lcp["/message/list"].p75_ms / 1000 : null, format: (v) => v.toFixed(2) + "s" },
+      { key: "lcp_home2", group: "lcp", name: "home LCP", color: "#82aaff", suffix: "s", value: (r) => r.lcp?.["/home"]?.p75_ms != null ? r.lcp["/home"].p75_ms / 1000 : null, format: (v) => v.toFixed(2) + "s" },
+      { key: "lcp_msgdetail", group: "lcp", name: "message/detail LCP", color: "#ffcb6b", suffix: "s", value: (r) => r.lcp?.["/message/detail"]?.p75_ms != null ? r.lcp["/message/detail"].p75_ms / 1000 : null, format: (v) => v.toFixed(2) + "s" },
       { key: "fr_home", group: "fr", name: "/ 失败率", color: "#5b9fd4", suffix: "%", value: (r) => r.failure_rate?.["/"]?.rate != null ? r.failure_rate["/"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
       { key: "fr_live", group: "fr", name: "liveRoom 失败率", color: "#3dd68c", suffix: "%", value: (r) => r.failure_rate?.["/live/liveRoom"]?.rate != null ? r.failure_rate["/live/liveRoom"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
       { key: "fr_video", group: "fr", name: "videoChat 失败率", color: "#f07178", suffix: "%", value: (r) => r.failure_rate?.["/videoChat"]?.rate != null ? r.failure_rate["/videoChat"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
       { key: "fr_recharge", group: "fr", name: "recharge 失败率", color: "#f5c542", suffix: "%", value: (r) => r.failure_rate?.["/recharge"]?.rate != null ? r.failure_rate["/recharge"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
+      { key: "fr_homepage", group: "fr", name: "homePage 失败率", color: "#8ea0b5", suffix: "%", value: (r) => r.failure_rate?.["/homePage"]?.rate != null ? r.failure_rate["/homePage"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
+      { key: "fr_msglist", group: "fr", name: "message/list 失败率", color: "#c792ea", suffix: "%", value: (r) => r.failure_rate?.["/message/list"]?.rate != null ? r.failure_rate["/message/list"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
+      { key: "fr_home2", group: "fr", name: "home 失败率", color: "#82aaff", suffix: "%", value: (r) => r.failure_rate?.["/home"]?.rate != null ? r.failure_rate["/home"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
+      { key: "fr_msgdetail", group: "fr", name: "message/detail 失败率", color: "#ffcb6b", suffix: "%", value: (r) => r.failure_rate?.["/message/detail"]?.rate != null ? r.failure_rate["/message/detail"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
+      { key: "http_fr", group: "http", name: "HTTP 失败率", color: "#f07178", suffix: "%", value: (r) => r.http?.failure_rate != null ? r.http.failure_rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
+      { key: "http_p75", group: "http", name: "HTTP P75", color: "#5b9fd4", suffix: "ms", value: (r) => r.http?.p75_ms != null ? r.http.p75_ms : null, format: (v) => Math.round(v) + "ms" },
       { key: "cfs", group: "health", name: "Crash Sessions", color: "#3dd68c", suffix: "%", value: (r) => crashRate(r.health?.crash_free_sessions) != null ? crashRate(r.health.crash_free_sessions) * 100 : null, format: (v) => v.toFixed(3) + "%" },
       { key: "cfu", group: "health", name: "Crash Users", color: "#5b9fd4", suffix: "%", value: (r) => crashRate(r.health?.crash_free_users) != null ? crashRate(r.health.crash_free_users) * 100 : null, format: (v) => v.toFixed(2) + "%" },
       { key: "fcp_overall", group: "vitals", name: "整体 FCP", color: "#5b9fd4", suffix: "ms", value: (r) => r.vitals?.fcp?.overall?.p75 != null ? r.vitals.fcp.overall.p75 : null, format: (v) => Math.round(v) + "ms" },
@@ -580,6 +615,7 @@
       $("kpis").hidden = false;
       $("tables").hidden = false;
       $("extraTables").hidden = false;
+      $("httpCard").hidden = false;
       $("errorCard").hidden = false;
       $("trendCard").hidden = history.length === 0;
       const lcp = day.lcp || {};
@@ -587,6 +623,7 @@
       const fr = day.failure_rate || {};
       const health = day.health || {};
       const errors = day.errors || {};
+      const http = day.http || {};
       const sourceText = day.source === "manual-weekly"
         ? `手工周报 ${day.label || day.date}`
         : `统计日 ${day.date}（北京时间）`;
@@ -630,6 +667,10 @@
         ].map(([kind, value]) => `<td class="${vitalTone(kind, value)}">${vitalText(kind, value)}</td>`).join("");
         return `<tr><td>${label}</td>${cells}</tr>`;
       }).join("");
+
+      $("httpSummary").textContent = http.count == null
+        ? "这一天还没有 HTTP 请求数据"
+        : `请求 ${fmtN(http.count)} · 失败率 ${fmtPct(http.failure_rate)} · P75 ${fmtMsShort(http.p75_ms)}`;
 
       $("errorSummary").textContent = errors.count == null
         ? "这一天还没有错误快照"
@@ -814,6 +855,7 @@ ${body}
         $("kpis").hidden = true;
         $("tables").hidden = true;
         $("extraTables").hidden = true;
+        $("httpCard").hidden = true;
         $("errorCard").hidden = true;
         $("trendCard").hidden = true;
         $("status").hidden = false;
