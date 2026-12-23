@@ -190,7 +190,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Issue</th><th class="title">标题</th><th>页面</th><th>次数</th><th>用户</th></tr>
+              <tr><th>Issue</th><th class="title">标题</th><th>次数</th><th>用户</th></tr>
             </thead>
             <tbody id="issueBody"></tbody>
           </table>
@@ -380,6 +380,9 @@
     function fmtN(n) {
       if (n == null) return "—";
       return Number(n).toLocaleString("zh-CN");
+    }
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
     function healthTone(x) {
       if (x == null) return "";
@@ -635,7 +638,7 @@
 
       $("releaseBody").innerHTML = releases.length
         ? releases.map((row) => `<tr>
-            <td class="title">${row.release || "—"}</td>
+            <td class="title">${esc(row.release || "—")}</td>
             <td>${fmtN(row.sessions)}</td>
             <td class="${healthTone(row.crash_free_sessions)}">${fmtPct(row.crash_free_sessions, 3)}</td>
             <td class="${healthTone(row.crash_free_users)}">${fmtPct(row.crash_free_users, 2)}</td>
@@ -648,13 +651,12 @@
       const topIssues = errors.top || [];
       $("issueBody").innerHTML = topIssues.length
         ? topIssues.map((row) => `<tr>
-            <td>${row.id || "—"}</td>
-            <td class="title">${row.title || "—"}</td>
-            <td>${row.transaction || "—"}</td>
+            <td>${esc(row.id || "—")}</td>
+            <td class="title">${esc(row.title || "—")}</td>
             <td>${fmtN(row.count)}</td>
             <td>${fmtN(row.users)}</td>
           </tr>`).join("")
-        : `<tr><td colspan="5">这一天没有 Top Issue 数据</td></tr>`;
+        : `<tr><td colspan="4">这一天没有 Top Issue 数据</td></tr>`;
 
       $("frBody").innerHTML = FR_ROWS.map(([key, label]) => {
         const row = fr[key] || {};
