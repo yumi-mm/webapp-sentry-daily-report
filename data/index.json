@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T16:07:46+08:00",
+  "updated_at": "2026-12-23T16:22:00+08:00",
   "timezone": "Asia/Shanghai",
   "days": [
     {
@@ -1623,24 +1623,98 @@
         "start_utc": "2026-12-21T16:00:00Z",
         "end_utc": "2026-12-22T16:00:00Z"
       },
-      "collected_at": "2026-12-23T15:18:52+08:00",
+      "collected_at": "2026-12-23T16:22:00+08:00",
       "project": "chamet-webapp",
       "lcp": {
         "overall": {
-          "p75_ms": 2470.68310546875,
+          "p75_ms": 2471.236328125,
           "count": 205455
         },
         "/": {
-          "p75_ms": 2972.5908203125,
+          "p75_ms": 2972.85205078125,
           "count": 33746
         },
         "/live/liveRoom": {
-          "p75_ms": 3300.322509765625,
+          "p75_ms": 3301.131591796875,
           "count": 12110
         },
         "/videoChat": {
           "p75_ms": 3592.0,
           "count": 820
+        }
+      },
+      "vitals": {
+        "fcp": {
+          "overall": {
+            "p75": 1324.9320068359375,
+            "count": 208895
+          },
+          "/": {
+            "p75": 1383.2359619140625,
+            "count": 34226
+          },
+          "/live/liveRoom": {
+            "p75": 1638.2969970703125,
+            "count": 13285
+          },
+          "/videoChat": {
+            "p75": 1499.0,
+            "count": 905
+          }
+        },
+        "cls": {
+          "overall": {
+            "p75": 0.03831882402300835,
+            "count": 106141
+          },
+          "/": {
+            "p75": 0.027717214077711105,
+            "count": 17231
+          },
+          "/live/liveRoom": {
+            "p75": 0.04662366583943367,
+            "count": 6895
+          },
+          "/videoChat": {
+            "p75": 0.007747143041342497,
+            "count": 530
+          }
+        },
+        "inp": {
+          "overall": {
+            "p75": 396.4422607421875,
+            "count": 34685
+          },
+          "/": {
+            "p75": 448.4193420410156,
+            "count": 6206
+          },
+          "/live/liveRoom": {
+            "p75": 354.1812744140625,
+            "count": 2832
+          },
+          "/videoChat": {
+            "p75": 462.8888854980469,
+            "count": 483
+          }
+        },
+        "ttfb": {
+          "overall": {
+            "p75": 733.3231201171875,
+            "count": 130327
+          },
+          "/": {
+            "p75": 889.4887084960938,
+            "count": 20396
+          },
+          "/live/liveRoom": {
+            "p75": 918.5172729492188,
+            "count": 6955
+          },
+          "/videoChat": {
+            "p75": 684.0,
+            "count": 435
+          }
         }
       },
       "failure_rate": {
@@ -1666,7 +1740,143 @@
         "crash_free_users": 0.9818604504048583,
         "sessions": 9081063,
         "users": 126464
-      }
+      },
+      "health_by_release": [
+        {
+          "release": "chamet-webapp@2026121603",
+          "sessions": 9055041,
+          "users": 126372,
+          "crash_free_sessions": 0.9990272821514558,
+          "crash_free_users": 0.9818868103693856
+        },
+        {
+          "release": "chamet-webapp@2026120903",
+          "sessions": 12551,
+          "users": 489,
+          "crash_free_sessions": 0.9986455262528883,
+          "crash_free_users": 0.9918200408997955
+        },
+        {
+          "release": "chamet-webapp@2026121403",
+          "sessions": 4621,
+          "users": 206,
+          "crash_free_sessions": 1.0,
+          "crash_free_users": 1.0
+        },
+        {
+          "release": "chamet-webapp@2026120403",
+          "sessions": 3472,
+          "users": 129,
+          "crash_free_sessions": 0.9994239631336406,
+          "crash_free_users": 0.9922480620155039
+        },
+        {
+          "release": "chamet-webapp@2026112503",
+          "sessions": 2919,
+          "users": 80,
+          "crash_free_sessions": 0.999314833847208,
+          "crash_free_users": 0.9875
+        },
+        {
+          "release": "chamet-webapp@2026111803",
+          "sessions": 1023,
+          "users": 57,
+          "crash_free_sessions": 0.9990224828934506,
+          "crash_free_users": 0.9824561403508771
+        },
+        {
+          "release": "chamet-webapp@2026120203",
+          "sessions": 576,
+          "users": 34,
+          "crash_free_sessions": 1.0,
+          "crash_free_users": 1.0
+        },
+        {
+          "release": "chamet-webapp@2026111103",
+          "sessions": 539,
+          "users": 32,
+          "crash_free_sessions": 1.0,
+          "crash_free_users": 1.0
+        }
+      ],
+      "errors": {
+        "count": 2842,
+        "users": 1203,
+        "issues": 331,
+        "top": [
+          {
+            "id": "CHAMET-WEBAPP-P",
+            "title": "InvalidStateError: Failed to start the audio device",
+            "transaction": "/homePage",
+            "count": 229,
+            "users": 52
+          },
+          {
+            "id": "CHAMET-WEBAPP-P",
+            "title": "InvalidStateError: Failed to start the audio device",
+            "transaction": "/home",
+            "count": 103,
+            "users": 88
+          },
+          {
+            "id": "CHAMET-WEBAPP-P",
+            "title": "InvalidStateError: Failed to start the audio device",
+            "transaction": "/message/detail",
+            "count": 67,
+            "users": 47
+          },
+          {
+            "id": "CHAMET-WEBAPP-P",
+            "title": "InvalidStateError: Failed to start the audio device",
+            "transaction": "/message/list",
+            "count": 60,
+            "users": 49
+          },
+          {
+            "id": "CHAMET-WEBAPP-P",
+            "title": "InvalidStateError: Failed to start the audio device",
+            "transaction": "/",
+            "count": 55,
+            "users": 47
+          },
+          {
+            "id": "CHAMET-WEBAPP-P",
+            "title": "InvalidStateError: Failed to start the audio device",
+            "transaction": "/live/liveRoom",
+            "count": 52,
+            "users": 45
+          },
+          {
+            "id": "CHAMET-WEBAPP-P",
+            "title": "InvalidStateError: Failed to start the audio device",
+            "transaction": "/following",
+            "count": 45,
+            "users": 35
+          },
+          {
+            "id": "CHAMET-WEBAPP-P",
+            "title": "InvalidStateError: Failed to start the audio device",
+            "transaction": "/personal",
+            "count": 41,
+            "users": 36
+          },
+          {
+            "id": "CHAMET-WEBAPP-P",
+            "title": "InvalidStateError: Failed to start the audio device",
+            "transaction": "/videoChat",
+            "count": 37,
+            "users": 30
+          },
+          {
+            "id": "CHAMET-WEBAPP-Z2",
+            "title": "TypeError: undefined is not an object (evaluating 'window.__firefox__.reader')",
+            "transaction": "/message/list",
+            "count": 34,
+            "users": 23
+          }
+        ]
+      },
+      "notes": []
     }
   ]
 }
