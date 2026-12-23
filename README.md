@@ -1,2 +1,3 @@
-# webapp-sentry-daily-report
-Chamet WebApp daily Sentry report
+# Chamet WebApp 每日 Sentry 报表
+
+打开：https://yumi-mm.github.io/webapp-sentry-daily-report/

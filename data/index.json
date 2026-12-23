@@ -1,0 +1,1672 @@
+{
+  "updated_at": "2026-12-23T16:07:46+08:00",
+  "timezone": "Asia/Shanghai",
+  "days": [
+    {
+      "date": "2026-07-08",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20260708",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 5170.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 6320.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 6780.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 2320.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1814,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.03,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2503,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0203,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.8457,
+        "crash_free_users": 0.11819999999999997,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.1543,
+        "user_error_rate": 0.8818
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-07-15",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20260715",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 5830.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 6580.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 7100.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 2310.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.19,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0295,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.237,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0223,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.843,
+        "crash_free_users": 0.12580000000000002,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.157,
+        "user_error_rate": 0.8742
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-07-22",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20260722",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 6300.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 7320.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 7980.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 2220.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.3063,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0346,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2661,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0368,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9328,
+        "crash_free_users": 0.5895,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0672,
+        "user_error_rate": 0.4105
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-07-29",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20260729",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 6210.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 6600.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 4960.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 1560.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.2084,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0355,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2353,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0299,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9899,
+        "crash_free_users": 0.9,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0101,
+        "user_error_rate": 0.1
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-08-05",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20260805",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 6110.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 6600.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 5020.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 1720.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1398,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.036,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2227,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0271,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9949,
+        "crash_free_users": 0.9293,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0051,
+        "user_error_rate": 0.0707
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-08-06",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "三方20260806-20260810",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 6120.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 6550.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 5070.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 1390.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.142,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0358,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2183,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.028,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": null,
+        "crash_free_users": null,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": null,
+        "user_error_rate": null
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-08-10",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "自部署",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 7180.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 7860.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 9180.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 2800.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1577,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0365,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.25,
+          "count": null
+        },
+        "/recharge": {
+          "rate": null,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9985,
+        "crash_free_users": 0.9794,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0015,
+        "user_error_rate": 0.0206
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-08-12",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20260812",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 7400.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 8230.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 10840.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 2670.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1525,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0377,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2494,
+          "count": null
+        },
+        "/recharge": {
+          "rate": null,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": null,
+        "crash_free_users": null,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": null,
+        "user_error_rate": null
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-08-19",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20260819",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 6740.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 7390.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 7580.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 2450.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1487,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0359,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.1992,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0247,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9987,
+        "crash_free_users": 0.9805,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0013,
+        "user_error_rate": 0.0195
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-08-27",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20260827",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 6080.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 6290.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 7280.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 2880.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1406,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0331,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2052,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0183,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9987,
+        "crash_free_users": 0.9821,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0013,
+        "user_error_rate": 0.0179
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20260902",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 5790.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 6140.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 7370.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 2610.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1186,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0311,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2176,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0147,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9995,
+        "crash_free_users": 0.9852,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0005,
+        "user_error_rate": 0.0148
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-09-09",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20260909",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 5890.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 6330.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 7520.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 2930.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1164,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0301,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2213,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0161,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9995,
+        "crash_free_users": 0.9822,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0005,
+        "user_error_rate": 0.0178
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-09-16",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20260916(9优化)",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 4860.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 5410.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 6280.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 2760.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1252,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0332,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2302,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0162,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9993,
+        "crash_free_users": 0.9789,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0007,
+        "user_error_rate": 0.0211
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-09-30",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20260930",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 4820.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 5480.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 6310.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 2980.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1288,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.033,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2322,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0185,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9991,
+        "crash_free_users": 0.9755,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0009,
+        "user_error_rate": 0.0245
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20261014",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 4710.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 5520.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 6350.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 2730.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1321,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0335,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2308,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0173,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9994,
+        "crash_free_users": 0.9769,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0006,
+        "user_error_rate": 0.0231
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20261021(14优化)",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 4059.9999999999995,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 5550.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 5540.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 5750.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1348,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0342,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2462,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0231,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9988,
+        "crash_free_users": 0.9702,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0012,
+        "user_error_rate": 0.0298
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20261028",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 4019.9999999999995,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 5410.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 5360.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 6070.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1362,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0345,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2496,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0322,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9992,
+        "crash_free_users": 0.9676,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0008,
+        "user_error_rate": 0.0324
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20261104",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 4030.0000000000005,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 5360.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 5370.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 7650.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1389,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0327,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2439,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0373,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9991,
+        "crash_free_users": 0.9687,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0009,
+        "user_error_rate": 0.0313
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20261111",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 3930.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 5380.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 5300.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 5300.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1388,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0332,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2401,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0381,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9992,
+        "crash_free_users": 0.9674,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0008,
+        "user_error_rate": 0.0326
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20261118",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 3910.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 5410.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 5210.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 5810.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1411,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.033,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2506,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0344,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9993,
+        "crash_free_users": 0.9783,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0007,
+        "user_error_rate": 0.0217
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20261125",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 3510.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 4840.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 4770.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 4540.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1351,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0299,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2613,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0415,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9993,
+        "crash_free_users": 0.9748,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0007,
+        "user_error_rate": 0.0252
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20261202",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 2570.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 3060.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 3430.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 3580.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1356,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0322,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.2581,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0402,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9993,
+        "crash_free_users": 0.9735,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0007,
+        "user_error_rate": 0.0265
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "timezone": "Asia/Shanghai",
+      "granularity": "weekly",
+      "source": "manual-weekly",
+      "label": "20261209",
+      "collected_at": "2026-12-23T15:55:39+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 2620.0,
+          "count": null
+        },
+        "/": {
+          "p75_ms": 3020.0,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "p75_ms": 3400.0,
+          "count": null
+        },
+        "/videoChat": {
+          "p75_ms": 3360.0,
+          "count": null
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1954,
+          "count": null
+        },
+        "/live/liveRoom": {
+          "rate": 0.0294,
+          "count": null
+        },
+        "/videoChat": {
+          "rate": 0.0805,
+          "count": null
+        },
+        "/recharge": {
+          "rate": 0.0374,
+          "count": null
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9992,
+        "crash_free_users": 0.9722,
+        "sessions": null,
+        "users": null,
+        "session_error_rate": 0.0008,
+        "user_error_rate": 0.0278
+      },
+      "notes": [
+        "手工周报导入，非当日 Sentry 自动采集"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "timezone": "Asia/Shanghai",
+      "window": {
+        "start_cst": "2026-12-16T00:00:00+08:00",
+        "end_cst": "2026-12-17T00:00:00+08:00",
+        "start_utc": "2026-12-15T16:00:00Z",
+        "end_utc": "2026-12-16T16:00:00Z"
+      },
+      "collected_at": "2026-12-23T15:19:21+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 2592.7490234375,
+          "count": 181770
+        },
+        "/": {
+          "p75_ms": 3052.6845703125,
+          "count": 29200
+        },
+        "/live/liveRoom": {
+          "p75_ms": 3314.636474609375,
+          "count": 12295
+        },
+        "/videoChat": {
+          "p75_ms": 2858.0,
+          "count": 705
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.18267681820494125,
+          "count": 294865
+        },
+        "/live/liveRoom": {
+          "rate": 0.026521224288909573,
+          "count": 820852
+        },
+        "/videoChat": {
+          "rate": 0.07150548233973825,
+          "count": 65939
+        },
+        "/recharge": {
+          "rate": 0.044306930693069305,
+          "count": 20200
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9990280084135946,
+        "crash_free_users": 0.9810627081021087,
+        "sessions": 4064850,
+        "users": 57664
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "timezone": "Asia/Shanghai",
+      "window": {
+        "start_cst": "2026-12-17T00:00:00+08:00",
+        "end_cst": "2026-12-18T00:00:00+08:00",
+        "start_utc": "2026-12-16T16:00:00Z",
+        "end_utc": "2026-12-17T16:00:00Z"
+      },
+      "collected_at": "2026-12-23T15:19:45+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 2571.579345703125,
+          "count": 178663
+        },
+        "/": {
+          "p75_ms": 2979.32080078125,
+          "count": 28880
+        },
+        "/live/liveRoom": {
+          "p75_ms": 3447.72314453125,
+          "count": 11920
+        },
+        "/videoChat": {
+          "p75_ms": 2516.0,
+          "count": 600
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.17709192550317415,
+          "count": 299449
+        },
+        "/live/liveRoom": {
+          "rate": 0.028025120396297547,
+          "count": 841388
+        },
+        "/videoChat": {
+          "rate": 0.0753681209529442,
+          "count": 65943
+        },
+        "/recharge": {
+          "rate": 0.04502823013391816,
+          "count": 21431
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.999103681091977,
+        "crash_free_users": 0.9801509449071109,
+        "sessions": 8197975,
+        "users": 99904
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "timezone": "Asia/Shanghai",
+      "window": {
+        "start_cst": "2026-12-18T00:00:00+08:00",
+        "end_cst": "2026-12-19T00:00:00+08:00",
+        "start_utc": "2026-12-17T16:00:00Z",
+        "end_utc": "2026-12-18T16:00:00Z"
+      },
+      "collected_at": "2026-12-23T15:20:12+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 2489.243408203125,
+          "count": 185258
+        },
+        "/": {
+          "p75_ms": 3061.174072265625,
+          "count": 29852
+        },
+        "/live/liveRoom": {
+          "p75_ms": 3173.55615234375,
+          "count": 12240
+        },
+        "/videoChat": {
+          "p75_ms": 2978.0,
+          "count": 680
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.18152657219187074,
+          "count": 324531
+        },
+        "/live/liveRoom": {
+          "rate": 0.028906181044415447,
+          "count": 838402
+        },
+        "/videoChat": {
+          "rate": 0.07771074657824391,
+          "count": 68459
+        },
+        "/recharge": {
+          "rate": 0.04047308539821019,
+          "count": 22237
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9991220507619261,
+        "crash_free_users": 0.981611968670889,
+        "sessions": 8408231,
+        "users": 109419
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "timezone": "Asia/Shanghai",
+      "window": {
+        "start_cst": "2026-12-19T00:00:00+08:00",
+        "end_cst": "2026-12-20T00:00:00+08:00",
+        "start_utc": "2026-12-18T16:00:00Z",
+        "end_utc": "2026-12-19T16:00:00Z"
+      },
+      "collected_at": "2026-12-23T15:20:38+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 2498.64501953125,
+          "count": 196752
+        },
+        "/": {
+          "p75_ms": 3030.08349609375,
+          "count": 32501
+        },
+        "/live/liveRoom": {
+          "p75_ms": 3185.88427734375,
+          "count": 12430
+        },
+        "/videoChat": {
+          "p75_ms": 2996.0,
+          "count": 860
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.18594961788848005,
+          "count": 353300
+        },
+        "/live/liveRoom": {
+          "rate": 0.028465416807168673,
+          "count": 862977
+        },
+        "/videoChat": {
+          "rate": 0.0799474171350387,
+          "count": 74549
+        },
+        "/recharge": {
+          "rate": 0.04258113719176341,
+          "count": 23602
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9990629085181467,
+        "crash_free_users": 0.9820317785074332,
+        "sessions": 8736607,
+        "users": 121214
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "timezone": "Asia/Shanghai",
+      "window": {
+        "start_cst": "2026-12-20T00:00:00+08:00",
+        "end_cst": "2026-12-21T00:00:00+08:00",
+        "start_utc": "2026-12-19T16:00:00Z",
+        "end_utc": "2026-12-20T16:00:00Z"
+      },
+      "collected_at": "2026-12-23T15:21:05+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 2472.9248046875,
+          "count": 203637
+        },
+        "/": {
+          "p75_ms": 2974.758056640625,
+          "count": 34286
+        },
+        "/live/liveRoom": {
+          "p75_ms": 3280.44970703125,
+          "count": 12726
+        },
+        "/videoChat": {
+          "p75_ms": 3104.0,
+          "count": 870
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.18927238373598929,
+          "count": 366773
+        },
+        "/live/liveRoom": {
+          "rate": 0.02819189182055726,
+          "count": 909304
+        },
+        "/videoChat": {
+          "rate": 0.08025589947900705,
+          "count": 78312
+        },
+        "/recharge": {
+          "rate": 0.043962610440052924,
+          "count": 23429
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9990589228781931,
+        "crash_free_users": 0.9818730875827045,
+        "sessions": 8942944,
+        "users": 124842
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "timezone": "Asia/Shanghai",
+      "window": {
+        "start_cst": "2026-12-21T00:00:00+08:00",
+        "end_cst": "2026-12-22T00:00:00+08:00",
+        "start_utc": "2026-12-20T16:00:00Z",
+        "end_utc": "2026-12-21T16:00:00Z"
+      },
+      "collected_at": "2026-12-23T15:21:32+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 2437.866943359375,
+          "count": 205380
+        },
+        "/": {
+          "p75_ms": 2852.052001953125,
+          "count": 33015
+        },
+        "/live/liveRoom": {
+          "p75_ms": 3188.227783203125,
+          "count": 12300
+        },
+        "/videoChat": {
+          "p75_ms": 3296.0,
+          "count": 745
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.18458812861826043,
+          "count": 358425
+        },
+        "/live/liveRoom": {
+          "rate": 0.02771324752389642,
+          "count": 879002
+        },
+        "/videoChat": {
+          "rate": 0.07382957224654765,
+          "count": 74225
+        },
+        "/recharge": {
+          "rate": 0.047903109182935645,
+          "count": 22128
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9990278415501856,
+        "crash_free_users": 0.9815742325914719,
+        "sessions": 8990304,
+        "users": 125585
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "timezone": "Asia/Shanghai",
+      "window": {
+        "start_cst": "2026-12-22T00:00:00+08:00",
+        "end_cst": "2026-12-23T00:00:00+08:00",
+        "start_utc": "2026-12-21T16:00:00Z",
+        "end_utc": "2026-12-22T16:00:00Z"
+      },
+      "collected_at": "2026-12-23T15:18:52+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 2470.68310546875,
+          "count": 205455
+        },
+        "/": {
+          "p75_ms": 2972.5908203125,
+          "count": 33746
+        },
+        "/live/liveRoom": {
+          "p75_ms": 3300.322509765625,
+          "count": 12110
+        },
+        "/videoChat": {
+          "p75_ms": 3592.0,
+          "count": 820
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.1842559262146874,
+          "count": 361698
+        },
+        "/live/liveRoom": {
+          "rate": 0.027951842446608328,
+          "count": 875792
+        },
+        "/videoChat": {
+          "rate": 0.08069989683444644,
+          "count": 73668
+        },
+        "/recharge": {
+          "rate": 0.037046609804428365,
+          "count": 23214
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9990275367542324,
+        "crash_free_users": 0.9818604504048583,
+        "sessions": 9081063,
+        "users": 126464
+      }
+    }
+  ]
+}

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Chamet WebApp · 每日 Sentry 报表</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #171e27;
+      --panel-2: #1e2834;
+      --line: #2b3848;
+      --text: #e8eef5;
+      --muted: #8ea0b5;
+      --good: #3dd68c;
+      --warn: #f5c542;
+      --bad: #f07178;
+      --accent: #5b9fd4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      padding: 20px 28px 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; font-weight: 650; }
+    .sub { color: var(--muted); font-size: 13px; }
+    .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    select, button, input[type="date"] {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    button { cursor: pointer; }
+    button.primary { background: #1f6feb; border-color: #1f6feb; }
+    .tabs { display: flex; gap: 8px; padding: 12px 28px 0; }
+    .tab {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .tab.active { color: var(--text); border-color: var(--accent); background: var(--panel); }
+    main { padding: 20px 28px 40px; display: grid; gap: 20px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card .label { color: var(--muted); font-size: 12px; }
+    .card .value { font-size: 28px; font-weight: 700; margin-top: 8px; }
+    .card .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .table-wrap { overflow: auto; max-height: 520px; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .filters label { color: var(--muted); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+    .checks { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+    .checks label { color: var(--text); font-size: 12px; }
+    .pager { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 10px; color: var(--muted); font-size: 12px; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .good { color: var(--good); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--bad); }
+    .tag.good { background: rgba(61, 214, 140, .12); }
+    .tag.warn { background: rgba(245, 197, 66, .12); }
+    .tag.bad { background: rgba(240, 113, 120, .12); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .chart-wrap { position: relative; }
+    canvas { width: 100%; height: 280px; background: var(--panel-2); border-radius: 8px; cursor: crosshair; display: block; }
+    #detailChart { height: 340px; }
+    .chart-tip {
+      position: absolute;
+      display: none;
+      min-width: 148px;
+      padding: 8px 10px;
+      background: #0c1117;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.35);
+      font-size: 12px;
+      line-height: 1.55;
+      pointer-events: none;
+      z-index: 5;
+      white-space: nowrap;
+    }
+    .chart-tip .tip-date { color: var(--muted); margin-bottom: 4px; }
+    .chart-tip .tip-row { display: flex; justify-content: space-between; gap: 16px; }
+    .chart-tip .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    .note { color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .empty { color: var(--muted); padding: 24px 0; }
+    .err { color: var(--bad); }
+    .hidden { display: none !important; }
+    @media (max-width: 960px) {
+      .kpis, .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .kpis, .grid-2 { grid-template-columns: 1fr; }
+      header, main, .tabs { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Chamet WebApp 每日监控报表</h1>
+      <div class="sub" id="subtitle">加载中…</div>
+    </div>
+    <div class="toolbar" id="overviewToolbar">
+      <label class="sub" for="daySelect">统计日</label>
+      <select id="daySelect"></select>
+      <button type="button" id="reloadBtn">刷新</button>
+    </div>
+  </header>
+  <div class="tabs">
+    <button type="button" class="tab active" data-tab="overview">日报概览</button>
+    <button type="button" class="tab" data-tab="detail">数据明细</button>
+  </div>
+  <main>
+    <div id="status" class="empty">正在读取本地采集结果…</div>
+
+    <div id="overviewView">
+      <section class="kpis" id="kpis" hidden></section>
+      <section class="grid-2" id="tables" hidden>
+        <div class="card">
+          <h2>Web Vitals · LCP P75</h2>
+          <table>
+            <thead>
+              <tr><th>页面</th><th>P75</th><th>评级</th><th>样本量</th></tr>
+            </thead>
+            <tbody id="lcpBody"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Overview · Failure Rate</h2>
+          <table>
+            <thead>
+              <tr><th>页面</th><th>Failure Rate</th><th>事务数</th></tr>
+            </thead>
+            <tbody id="frBody"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card" id="trendCard" hidden>
+        <h2>近 14 天趋势</h2>
+        <div class="grid-2">
+          <div>
+            <div class="sub" style="margin-bottom:8px">LCP P75（秒）· 鼠标悬停查看数值</div>
+            <div class="chart-wrap">
+              <canvas id="lcpChart" width="640" height="240"></canvas>
+              <div class="chart-tip" id="lcpTip"></div>
+            </div>
+          </div>
+          <div>
+            <div class="sub" style="margin-bottom:8px">Crash Free（%）· 鼠标悬停查看数值</div>
+            <div class="chart-wrap">
+              <canvas id="healthChart" width="640" height="240"></canvas>
+              <div class="chart-tip" id="healthTip"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="detailView" class="hidden">
+      <section class="card">
+        <h2>数据明细</h2>
+        <div class="filters">
+          <label>开始日期 <input type="date" id="startDate" /></label>
+          <label>至 <input type="date" id="endDate" /></label>
+          <label>指标组
+            <select id="metricGroup">
+              <option value="all">全部</option>
+              <option value="lcp">LCP P75</option>
+              <option value="fr">Failure Rate</option>
+              <option value="health">Crash Free</option>
+            </select>
+          </label>
+          <button type="button" class="primary" id="queryBtn">查询</button>
+          <button type="button" id="exportBtn">导出 Excel</button>
+        </div>
+        <div class="checks" id="seriesChecks"></div>
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+            <thead id="detailHead"></thead>
+            <tbody id="detailBody"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span id="pagerInfo"></span>
+          <button type="button" id="prevPage">上一页</button>
+          <button type="button" id="nextPage">下一页</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>筛选曲线 · 鼠标悬停查看数值</h2>
+        <div class="chart-wrap">
+          <canvas id="detailChart" width="1100" height="320"></canvas>
+          <div class="chart-tip" id="detailTip"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>口径说明</h2>
+      <div class="note">
+        每天 11:00（北京时间）自动统计前一天 00:00–24:00（UTC+8）。若周末没开电脑，下次开机或下次 11:00 会自动补跑漏掉的日期。<br />
+        LCP：spans · <code>p75(measurements.lcp)</code> · <code>has:measurements.lcp</code>；视频聊 transaction 为 <code>/videoChat</code>。<br />
+        Failure Rate：Overview 口径，根事务 <code>is_transaction:true</code> · <code>failure_rate()</code>。<br />
+        Crash Free Sessions / Users：Release Health sessions API，项目级。<br />
+        数据明细支持按日期筛选、勾选曲线指标，以及导出当前筛选结果为 Excel。
+      </div>
+    </section>
+  </main>
+  <script>
+    const LCP_ROWS = [
+      ["overall", "整体"],
+      ["/", "/"],
+      ["/live/liveRoom", "/live/liveRoom"],
+      ["/videoChat", "/VideoChat"],
+    ];
+    const FR_ROWS = [
+      ["/", "/"],
+      ["/live/liveRoom", "/live/liveRoom"],
+      ["/videoChat", "/VideoChat"],
+      ["/recharge", "/recharge"],
+    ];
+    const DETAIL_COLS = [
+      { key: "date", label: "日期", group: "base", fmt: (r) => r.date },
+      { key: "source", label: "来源", group: "base", fmt: (r) => r.source === "manual-weekly" ? "手工周报" : "Sentry日报" },
+      { key: "lcp_overall", label: "整体 LCP", group: "lcp", fmt: (r) => fmtSec(r.lcp?.overall?.p75_ms) },
+      { key: "lcp_home", label: "/ LCP", group: "lcp", fmt: (r) => fmtSec(r.lcp?.["/"]?.p75_ms) },
+      { key: "lcp_live", label: "liveRoom LCP", group: "lcp", fmt: (r) => fmtSec(r.lcp?.["/live/liveRoom"]?.p75_ms) },
+      { key: "lcp_video", label: "videoChat LCP", group: "lcp", fmt: (r) => fmtSec(r.lcp?.["/videoChat"]?.p75_ms) },
+      { key: "fr_home", label: "/ 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/"]?.rate) },
+      { key: "fr_live", label: "liveRoom 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/live/liveRoom"]?.rate) },
+      { key: "fr_video", label: "videoChat 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/videoChat"]?.rate) },
+      { key: "fr_recharge", label: "recharge 失败率", group: "fr", fmt: (r) => fmtPct(r.failure_rate?.["/recharge"]?.rate) },
+      { key: "cfs", label: "Crash Free Sessions", group: "health", fmt: (r) => fmtPct(r.health?.crash_free_sessions, 3) },
+      { key: "cfu", label: "Crash Free Users", group: "health", fmt: (r) => fmtPct(r.health?.crash_free_users, 2) },
+      { key: "sessions", label: "Sessions", group: "health", fmt: (r) => fmtN(r.health?.sessions) },
+      { key: "users", label: "Users", group: "health", fmt: (r) => fmtN(r.health?.users) },
+    ];
+    const SERIES_DEFS = [
+      { key: "lcp_overall", group: "lcp", name: "整体 LCP", color: "#5b9fd4", suffix: "s", value: (r) => r.lcp?.overall?.p75_ms != null ? r.lcp.overall.p75_ms / 1000 : null, format: (v) => v.toFixed(2) + "s" },
+      { key: "lcp_home", group: "lcp", name: "/ LCP", color: "#3dd68c", suffix: "s", value: (r) => r.lcp?.["/"]?.p75_ms != null ? r.lcp["/"].p75_ms / 1000 : null, format: (v) => v.toFixed(2) + "s" },
+      { key: "lcp_live", group: "lcp", name: "liveRoom LCP", color: "#f5c542", suffix: "s", value: (r) => r.lcp?.["/live/liveRoom"]?.p75_ms != null ? r.lcp["/live/liveRoom"].p75_ms / 1000 : null, format: (v) => v.toFixed(2) + "s" },
+      { key: "lcp_video", group: "lcp", name: "videoChat LCP", color: "#f07178", suffix: "s", value: (r) => r.lcp?.["/videoChat"]?.p75_ms != null ? r.lcp["/videoChat"].p75_ms / 1000 : null, format: (v) => v.toFixed(2) + "s" },
+      { key: "fr_home", group: "fr", name: "/ 失败率", color: "#5b9fd4", suffix: "%", value: (r) => r.failure_rate?.["/"]?.rate != null ? r.failure_rate["/"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
+      { key: "fr_live", group: "fr", name: "liveRoom 失败率", color: "#3dd68c", suffix: "%", value: (r) => r.failure_rate?.["/live/liveRoom"]?.rate != null ? r.failure_rate["/live/liveRoom"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
+      { key: "fr_video", group: "fr", name: "videoChat 失败率", color: "#f07178", suffix: "%", value: (r) => r.failure_rate?.["/videoChat"]?.rate != null ? r.failure_rate["/videoChat"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
+      { key: "fr_recharge", group: "fr", name: "recharge 失败率", color: "#f5c542", suffix: "%", value: (r) => r.failure_rate?.["/recharge"]?.rate != null ? r.failure_rate["/recharge"].rate * 100 : null, format: (v) => v.toFixed(2) + "%" },
+      { key: "cfs", group: "health", name: "Crash Free Sessions", color: "#3dd68c", suffix: "%", value: (r) => r.health?.crash_free_sessions != null ? r.health.crash_free_sessions * 100 : null, format: (v) => v.toFixed(3) + "%" },
+      { key: "cfu", group: "health", name: "Crash Free Users", color: "#5b9fd4", suffix: "%", value: (r) => r.health?.crash_free_users != null ? r.health.crash_free_users * 100 : null, format: (v) => v.toFixed(2) + "%" },
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    let ALL_DAYS = [];
+    let FILTERED = [];
+    let PAGE = 1;
+    const PAGE_SIZE = 20;
+
+    function lcpTone(ms) {
+      if (ms == null) return "";
+      if (ms <= 2500) return "good";
+      if (ms <= 4000) return "warn";
+      return "bad";
+    }
+    function lcpLabel(ms) {
+      if (ms == null) return "—";
+      if (ms <= 2500) return "良好";
+      if (ms <= 4000) return "需改进";
+      return "差";
+    }
+    function fmtMs(ms) {
+      if (ms == null) return "—";
+      return Math.round(ms).toLocaleString("zh-CN") + " ms · " + (ms / 1000).toFixed(2) + "s";
+    }
+    function fmtSec(ms) {
+      if (ms == null) return "—";
+      return (ms / 1000).toFixed(2) + "s";
+    }
+    function fmtPct(x, digits = 2) {
+      if (x == null) return "—";
+      return (x * 100).toFixed(digits) + "%";
+    }
+    function fmtN(n) {
+      if (n == null) return "—";
+      return Number(n).toLocaleString("zh-CN");
+    }
+    function healthTone(x) {
+      if (x == null) return "";
+      if (x >= 0.995) return "good";
+      if (x >= 0.98) return "warn";
+      return "bad";
+    }
+
+    const chartState = {};
+
+    function xAt(i, labels, pad, plotW) {
+      if (labels.length <= 1) return pad.l + plotW / 2;
+      return pad.l + (plotW * i) / (labels.length - 1);
+    }
+
+    function fitCanvas(canvas) {
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      const cssW = Math.max(1, Math.round(canvas.clientWidth || canvas.parentElement.clientWidth || 640));
+      const cssH = Math.max(1, Math.round(canvas.clientHeight || 280));
+      const needW = Math.round(cssW * dpr);
+      const needH = Math.round(cssH * dpr);
+      if (canvas.width !== needW || canvas.height !== needH) {
+        canvas.width = needW;
+        canvas.height = needH;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      return { ctx, w: cssW, h: cssH, dpr };
+    }
+
+    function drawLines(canvas, labels, series, ySuffix, yMin, yMax, hoverIndex) {
+      const { ctx, w, h } = fitCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 62, r: 18, t: 36, b: 38 };
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+      const values = series.flatMap((s) => s.data.filter((v) => v != null));
+      const dataMax = values.length ? Math.max(...values) : 1;
+      const dataMin = values.length ? Math.min(...values) : 0;
+      const minV = yMin != null ? yMin : 0;
+      const maxV = yMax != null ? yMax : Math.max(minV + 1, dataMax * 1.15);
+      const span = Math.max(0.0001, maxV - minV);
+
+      ctx.font = "12px 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      ctx.textBaseline = "middle";
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (plotH * i) / 4;
+        const val = maxV - (span * i) / 4;
+        ctx.fillStyle = "#9aacc0";
+        ctx.textAlign = "right";
+        ctx.fillText(val.toFixed(val >= 10 ? 1 : 2) + ySuffix, pad.l - 10, y);
+        ctx.strokeStyle = i === 4 ? "#3a4b5e" : "rgba(58, 75, 94, .55)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y + 0.5);
+        ctx.lineTo(pad.l + plotW, y + 0.5);
+        ctx.stroke();
+      }
+
+      const step = Math.max(1, Math.ceil(labels.length / 10));
+      ctx.textAlign = "center";
+      labels.forEach((lb, i) => {
+        if (i % step !== 0 && i !== labels.length - 1) return;
+        const x = xAt(i, labels, pad, plotW);
+        ctx.fillStyle = hoverIndex === i ? "#e8eef5" : "#9aacc0";
+        ctx.fillText(lb.slice(5), x, h - 16);
+      });
+
+      if (hoverIndex != null && hoverIndex >= 0 && hoverIndex < labels.length) {
+        const hx = xAt(hoverIndex, labels, pad, plotW);
+        ctx.strokeStyle = "rgba(232,238,245,.28)";
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(hx + 0.5, pad.t);
+        ctx.lineTo(hx + 0.5, pad.t + plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      series.forEach((s) => {
+        ctx.strokeStyle = s.color;
+        ctx.fillStyle = s.color;
+        ctx.lineWidth = 2.4;
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        s.data.forEach((v, i) => {
+          if (v == null) return;
+          const x = xAt(i, labels, pad, plotW);
+          const y = pad.t + plotH - ((v - minV) / span) * plotH;
+          if (i === 0 || s.data[i - 1] == null) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        s.data.forEach((v, i) => {
+          if (v == null) return;
+          const x = xAt(i, labels, pad, plotW);
+          const y = pad.t + plotH - ((v - minV) / span) * plotH;
+          const r = hoverIndex === i ? 5.5 : 3.6;
+          ctx.beginPath();
+          ctx.fillStyle = "#1e2834";
+          ctx.arc(x, y, r + 1.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.fillStyle = s.color;
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+
+      let lx = pad.l;
+      ctx.textAlign = "left";
+      series.forEach((s) => {
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(lx + 5, 16, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#d5e0eb";
+        ctx.fillText(s.name, lx + 16, 16);
+        lx += 16 + ctx.measureText(s.name).width + 18;
+      });
+      return { pad, plotW, plotH, labels, series, ySuffix, dataMin };
+    }
+
+    function nearestIndex(canvas, evt, state) {
+      const rect = canvas.getBoundingClientRect();
+      const x = evt.clientX - rect.left;
+      let best = 0;
+      let bestDist = Infinity;
+      state.labels.forEach((_, i) => {
+        const px = xAt(i, state.labels, state.pad, state.plotW);
+        const dist = Math.abs(px - x);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      return best;
+    }
+
+    function showTip(tip, canvas, evt, state, idx) {
+      const wrap = canvas.parentElement;
+      const rect = wrap.getBoundingClientRect();
+      const rows = state.series.map((s) => {
+        const v = s.data[idx];
+        const text = v == null ? "—" : state.format(v, s);
+        return `<div class="tip-row"><span><i class="dot" style="background:${s.color}"></i>${s.name}</span><b>${text}</b></div>`;
+      }).join("");
+      tip.innerHTML = `<div class="tip-date">${state.labels[idx]}</div>${rows}`;
+      tip.style.display = "block";
+      const left = evt.clientX - rect.left + 14;
+      const top = evt.clientY - rect.top + 14;
+      const maxLeft = wrap.clientWidth - tip.offsetWidth - 8;
+      const maxTop = wrap.clientHeight - tip.offsetHeight - 8;
+      tip.style.left = Math.max(8, Math.min(left, maxLeft)) + "px";
+      tip.style.top = Math.max(8, Math.min(top, maxTop)) + "px";
+    }
+
+    function bindChart(canvasId, tipId) {
+      const canvas = $(canvasId);
+      const tip = $(tipId);
+      canvas.addEventListener("mousemove", (evt) => {
+        const state = chartState[canvasId];
+        if (!state) return;
+        const idx = nearestIndex(canvas, evt, state);
+        chartState[canvasId] = drawLines(
+          canvas, state.labels, state.series, state.ySuffix, state.yMin, state.yMax, idx
+        );
+        Object.assign(chartState[canvasId], {
+          yMin: state.yMin, yMax: state.yMax, format: state.format,
+        });
+        showTip(tip, canvas, evt, chartState[canvasId], idx);
+      });
+      canvas.addEventListener("mouseleave", () => {
+        const state = chartState[canvasId];
+        tip.style.display = "none";
+        if (!state) return;
+        chartState[canvasId] = drawLines(
+          canvas, state.labels, state.series, state.ySuffix, state.yMin, state.yMax, null
+        );
+        Object.assign(chartState[canvasId], {
+          yMin: state.yMin, yMax: state.yMax, format: state.format,
+        });
+      });
+    }
+
+    function renderChart(canvasId, tipId, labels, series, ySuffix, yMin, yMax, format) {
+      const canvas = $(canvasId);
+      const drawn = drawLines(canvas, labels, series, ySuffix, yMin, yMax, null);
+      chartState[canvasId] = Object.assign(drawn, { yMin, yMax, format });
+      $(tipId).style.display = "none";
+    }
+
+    function renderDay(day, history) {
+      $("status").hidden = true;
+      $("kpis").hidden = false;
+      $("tables").hidden = false;
+      $("trendCard").hidden = history.length === 0;
+      const lcp = day.lcp || {};
+      const fr = day.failure_rate || {};
+      const health = day.health || {};
+      const sourceText = day.source === "manual-weekly"
+        ? `手工周报 ${day.label || day.date}`
+        : `统计日 ${day.date}（北京时间）`;
+      $("subtitle").textContent =
+        `${sourceText} · 采集于 ${day.collected_at || "—"} · ${day.project || "chamet-webapp"}`;
+
+      $("kpis").innerHTML = `
+        <div class="card"><div class="label">整体 LCP P75</div>
+          <div class="value ${lcpTone(lcp.overall?.p75_ms)}">${lcp.overall?.p75_ms == null ? "—" : (lcp.overall.p75_ms / 1000).toFixed(2) + "s"}</div>
+          <div class="hint">${lcpLabel(lcp.overall?.p75_ms)} · 样本 ${fmtN(lcp.overall?.count)}</div></div>
+        <div class="card"><div class="label">首页 Failure Rate</div>
+          <div class="value">${fmtPct(fr["/"]?.rate)}</div>
+          <div class="hint">事务 ${fmtN(fr["/"]?.count)}</div></div>
+        <div class="card"><div class="label">Crash Free Sessions</div>
+          <div class="value ${healthTone(health.crash_free_sessions)}">${fmtPct(health.crash_free_sessions, 3)}</div>
+          <div class="hint">Sessions ${fmtN(health.sessions)}</div></div>
+        <div class="card"><div class="label">Crash Free Users</div>
+          <div class="value ${healthTone(health.crash_free_users)}">${fmtPct(health.crash_free_users, 2)}</div>
+          <div class="hint">Users ${fmtN(health.users)}</div></div>
+      `;
+
+      $("lcpBody").innerHTML = LCP_ROWS.map(([key, label]) => {
+        const row = lcp[key] || {};
+        const tone = lcpTone(row.p75_ms);
+        return `<tr>
+          <td>${label}</td>
+          <td class="${tone}">${fmtMs(row.p75_ms)}</td>
+          <td><span class="tag ${tone}">${lcpLabel(row.p75_ms)}</span></td>
+          <td>${fmtN(row.count)}</td>
+        </tr>`;
+      }).join("");
+
+      $("frBody").innerHTML = FR_ROWS.map(([key, label]) => {
+        const row = fr[key] || {};
+        return `<tr>
+          <td>${label}</td>
+          <td>${fmtPct(row.rate)}</td>
+          <td>${fmtN(row.count)}</td>
+        </tr>`;
+      }).join("");
+
+      const dailyHistory = history.filter((d) => d.source !== "manual-weekly");
+      const recent = (dailyHistory.length ? dailyHistory : history).slice(-14);
+      const labels = recent.map((d) => d.date);
+      renderChart("lcpChart", "lcpTip", labels, [
+        { name: "整体", color: "#5b9fd4", data: recent.map((d) => d.lcp?.overall?.p75_ms != null ? d.lcp.overall.p75_ms / 1000 : null) },
+        { name: "/", color: "#3dd68c", data: recent.map((d) => d.lcp?.["/"]?.p75_ms != null ? d.lcp["/"].p75_ms / 1000 : null) },
+        { name: "liveRoom", color: "#f5c542", data: recent.map((d) => d.lcp?.["/live/liveRoom"]?.p75_ms != null ? d.lcp["/live/liveRoom"].p75_ms / 1000 : null) },
+        { name: "videoChat", color: "#f07178", data: recent.map((d) => d.lcp?.["/videoChat"]?.p75_ms != null ? d.lcp["/videoChat"].p75_ms / 1000 : null) },
+      ], "s", null, null, (v) => v.toFixed(2) + "s");
+      const healthVals = recent.flatMap((d) => [
+        d.health?.crash_free_sessions != null ? d.health.crash_free_sessions * 100 : null,
+        d.health?.crash_free_users != null ? d.health.crash_free_users * 100 : null,
+      ]).filter((v) => v != null);
+      const healthMin = healthVals.length ? Math.max(0, Math.floor(Math.min(...healthVals) - 1)) : 96;
+      renderChart("healthChart", "healthTip", labels, [
+        { name: "Sessions", color: "#3dd68c", data: recent.map((d) => d.health?.crash_free_sessions != null ? d.health.crash_free_sessions * 100 : null) },
+        { name: "Users", color: "#5b9fd4", data: recent.map((d) => d.health?.crash_free_users != null ? d.health.crash_free_users * 100 : null) },
+      ], "%", healthMin, 100, (v) => v.toFixed(3) + "%");
+    }
+
+    function visibleCols() {
+      const group = $("metricGroup").value;
+      return DETAIL_COLS.filter((c) => c.group === "base" || group === "all" || c.group === group);
+    }
+
+    function selectedSeries() {
+      const group = $("metricGroup").value;
+      const checked = [...document.querySelectorAll("#seriesChecks input:checked")].map((el) => el.value);
+      return SERIES_DEFS.filter((s) => checked.includes(s.key) && (group === "all" || s.group === group));
+    }
+
+    function renderSeriesChecks(reset = false) {
+      const group = $("metricGroup").value;
+      const prev = reset
+        ? new Set()
+        : new Set([...document.querySelectorAll("#seriesChecks input:checked")].map((el) => el.value));
+      const defs = SERIES_DEFS.filter((s) => group === "all" || s.group === group);
+      $("seriesChecks").innerHTML = defs.map((s) => {
+        const on = prev.size ? prev.has(s.key) : (group === "all" ? s.group === "lcp" : true);
+        return `<label><input type="checkbox" value="${s.key}" ${on ? "checked" : ""}/> ${s.name}</label>`;
+      }).join("");
+    }
+
+    function applyFilter() {
+      const start = $("startDate").value;
+      const end = $("endDate").value;
+      FILTERED = ALL_DAYS.filter((d) => (!start || d.date >= start) && (!end || d.date <= end))
+        .slice()
+        .sort((a, b) => b.date.localeCompare(a.date));
+      PAGE = 1;
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const cols = visibleCols();
+      $("detailHead").innerHTML = "<tr>" + cols.map((c) => `<th>${c.label}</th>`).join("") + "</tr>";
+      const pages = Math.max(1, Math.ceil(FILTERED.length / PAGE_SIZE));
+      if (PAGE > pages) PAGE = pages;
+      const start = (PAGE - 1) * PAGE_SIZE;
+      const rows = FILTERED.slice(start, start + PAGE_SIZE);
+      $("detailBody").innerHTML = rows.map((r) =>
+        "<tr>" + cols.map((c) => `<td>${c.fmt(r)}</td>`).join("") + "</tr>"
+      ).join("") || `<tr><td colspan="${cols.length}">没有符合筛选的数据</td></tr>`;
+      $("pagerInfo").textContent = `共 ${FILTERED.length} 条，第 ${PAGE}/${pages} 页`;
+
+      const chrono = FILTERED.slice().sort((a, b) => a.date.localeCompare(b.date));
+      const series = selectedSeries().map((s) => ({
+        name: s.name,
+        color: s.color,
+        data: chrono.map((d) => s.value(d)),
+        format: s.format,
+      }));
+      const suffix = series[0] ? (SERIES_DEFS.find((d) => d.name === series[0].name)?.suffix || "") : "";
+      const group = $("metricGroup").value;
+      let yMin = null, yMax = null;
+      if (group === "health" || (series.length && series.every((s) => s.name.startsWith("Crash")))) {
+        const vals = series.flatMap((s) => s.data.filter((v) => v != null));
+        yMin = vals.length ? Math.max(0, Math.floor(Math.min(...vals) - 1)) : 96;
+        yMax = 100;
+      }
+      renderChart(
+        "detailChart",
+        "detailTip",
+        chrono.map((d) => d.date),
+        series,
+        suffix,
+        yMin,
+        yMax,
+        (v, s) => (s && s.format ? s.format(v) : String(v))
+      );
+    }
+
+    function xmlEscape(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function exportExcel() {
+      const cols = visibleCols();
+      const header = cols.map((c) => `<Cell><Data ss:Type="String">${xmlEscape(c.label)}</Data></Cell>`).join("");
+      const body = FILTERED.slice().sort((a, b) => a.date.localeCompare(b.date)).map((r) => {
+        const cells = cols.map((c) => `<Cell><Data ss:Type="String">${xmlEscape(c.fmt(r))}</Data></Cell>`).join("");
+        return `<Row>${cells}</Row>`;
+      }).join("");
+      const xml = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+<Worksheet ss:Name="每日指标"><Table>
+<Row>${header}</Row>
+${body}
+</Table></Worksheet></Workbook>`;
+      const blob = new Blob([xml], { type: "application/vnd.ms-excel" });
+      const a = document.createElement("a");
+      const start = $("startDate").value || "start";
+      const end = $("endDate").value || "end";
+      a.href = URL.createObjectURL(blob);
+      a.download = `sentry-daily-${start}-${end}.xls`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab").forEach((el) => el.classList.toggle("active", el.dataset.tab === name));
+      $("overviewView").classList.toggle("hidden", name !== "overview");
+      $("detailView").classList.toggle("hidden", name !== "detail");
+      $("overviewToolbar").classList.toggle("hidden", name !== "overview");
+      if (name === "detail") requestAnimationFrame(() => renderDetail());
+    }
+
+    function initDetailFilters() {
+      if (!ALL_DAYS.length) return;
+      $("startDate").value = ALL_DAYS[0].date;
+      $("endDate").value = ALL_DAYS[ALL_DAYS.length - 1].date;
+      renderSeriesChecks();
+      applyFilter();
+    }
+
+    async function load() {
+      $("status").hidden = false;
+      $("status").className = "empty";
+      $("status").textContent = "正在读取本地采集结果…";
+      try {
+        let index = window.__REPORT_INDEX__;
+        if (!index) {
+          const href = location.href.split("#")[0].split("?")[0];
+          const base = href.endsWith("/") || href.endsWith(".html") ? href : href + "/";
+          const res = await fetch(new URL("data/index.json", base), { cache: "no-store" });
+          if (!res.ok) throw new Error("还没有采集数据。请先运行 python collect.py");
+          index = await res.json();
+        }
+        const days = index.days || [];
+        if (!days.length) throw new Error("还没有采集数据。请先运行 python collect.py");
+        ALL_DAYS = days.slice().sort((a, b) => a.date.localeCompare(b.date));
+        const select = $("daySelect");
+        const current = select.value;
+        select.innerHTML = ALL_DAYS.map((d) => {
+          const tag = d.source === "manual-weekly" ? " 周报" : "";
+          return `<option value="${d.date}">${d.date}${tag}</option>`;
+        }).join("");
+        const pick = ALL_DAYS.find((d) => d.date === current) ? current : ALL_DAYS[ALL_DAYS.length - 1].date;
+        select.value = pick;
+        renderDay(ALL_DAYS.find((d) => d.date === pick), ALL_DAYS);
+        initDetailFilters();
+      } catch (e) {
+        $("kpis").hidden = true;
+        $("tables").hidden = true;
+        $("trendCard").hidden = true;
+        $("status").hidden = false;
+        $("status").className = "empty err";
+        $("status").textContent = e.message || String(e);
+        $("subtitle").textContent = "等待首次采集";
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach((el) => el.addEventListener("click", () => switchTab(el.dataset.tab)));
+    $("reloadBtn").addEventListener("click", load);
+    $("daySelect").addEventListener("change", load);
+    $("queryBtn").addEventListener("click", applyFilter);
+    $("exportBtn").addEventListener("click", exportExcel);
+    $("metricGroup").addEventListener("change", () => { renderSeriesChecks(true); applyFilter(); });
+    $("seriesChecks").addEventListener("change", renderDetail);
+    $("prevPage").addEventListener("click", () => { PAGE = Math.max(1, PAGE - 1); renderDetail(); });
+    $("nextPage").addEventListener("click", () => { PAGE += 1; renderDetail(); });
+    bindChart("lcpChart", "lcpTip");
+    bindChart("healthChart", "healthTip");
+    bindChart("detailChart", "detailTip");
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const day = ALL_DAYS.find((d) => d.date === $("daySelect").value) || ALL_DAYS[ALL_DAYS.length - 1];
+        if (day) renderDay(day, ALL_DAYS);
+        if (!$("detailView").classList.contains("hidden")) renderDetail();
+      }, 80);
+    });
+    load();
+  </script>
+</body>
+</html>
