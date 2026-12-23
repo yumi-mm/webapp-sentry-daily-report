@@ -472,12 +472,17 @@
         ctx.lineJoin = "round";
         ctx.lineCap = "round";
         ctx.beginPath();
+        let started = false;
         s.data.forEach((v, i) => {
           if (v == null) return;
           const x = xAt(i, labels, pad, plotW);
           const y = pad.t + plotH - ((v - minV) / span) * plotH;
-          if (i === 0 || s.data[i - 1] == null) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+          if (!started) {
+            ctx.moveTo(x, y);
+            started = true;
+          } else {
+            ctx.lineTo(x, y);
+          }
         });
         ctx.stroke();
         s.data.forEach((v, i) => {

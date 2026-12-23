@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T16:29:49+08:00",
+  "updated_at": "2026-12-23T16:36:40+08:00",
   "timezone": "Asia/Shanghai",
   "days": [
     {
@@ -383,12 +383,12 @@
         }
       },
       "health": {
-        "crash_free_sessions": 0.9985,
-        "crash_free_users": 0.9794,
+        "crash_free_sessions": null,
+        "crash_free_users": null,
         "sessions": null,
         "users": null,
-        "session_error_rate": 0.0015,
-        "user_error_rate": 0.0206
+        "session_error_rate": null,
+        "user_error_rate": null
       },
       "notes": [
         "手工周报导入，非当日 Sentry 自动采集"
@@ -439,12 +439,12 @@
         }
       },
       "health": {
-        "crash_free_sessions": null,
-        "crash_free_users": null,
+        "crash_free_sessions": 0.9985,
+        "crash_free_users": 0.9794,
         "sessions": null,
         "users": null,
-        "session_error_rate": null,
-        "user_error_rate": null
+        "session_error_rate": 0.0015,
+        "user_error_rate": 0.0206
       },
       "notes": [
         "手工周报导入，非当日 Sentry 自动采集"
