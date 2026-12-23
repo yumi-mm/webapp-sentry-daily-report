@@ -162,27 +162,14 @@
           </table>
         </div>
       </section>
-      <section class="grid-2" id="extraTables" hidden>
-        <div class="card">
-          <h2>Overview · Failure Rate</h2>
-          <table>
-            <thead>
-              <tr><th>页面</th><th>Failure Rate</th><th>事务数</th></tr>
-            </thead>
-            <tbody id="frBody"></tbody>
-          </table>
-        </div>
-        <div class="card">
-          <h2>按版本 Crash Free</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th class="title">版本</th><th>Sessions</th><th>Crash Free Sessions</th><th>Crash Free Users</th></tr>
-              </thead>
-              <tbody id="releaseBody"></tbody>
-            </table>
-          </div>
-        </div>
+      <section class="card" id="extraTables" hidden>
+        <h2>Overview · Failure Rate</h2>
+        <table>
+          <thead>
+            <tr><th>页面</th><th>Failure Rate</th><th>事务数</th></tr>
+          </thead>
+          <tbody id="frBody"></tbody>
+        </table>
       </section>
       <section class="card" id="errorCard" hidden>
         <h2>错误与 Top Issue</h2>
@@ -264,7 +251,7 @@
         每天 11:00（北京时间）自动统计前一天 00:00–24:00（UTC+8）。若周末没开电脑，下次开机或下次 11:00 会自动补跑漏掉的日期。<br />
         LCP / FCP / CLS / INP / TTFB：spans · <code>p75(measurements.*)</code> · <code>has:measurements.*</code>；视频聊 transaction 为 <code>/videoChat</code>。<br />
         Failure Rate：Overview 口径，根事务 <code>is_transaction:true</code> · <code>failure_rate()</code>。<br />
-        Crash Free Sessions / Users：Release Health sessions API，项目级；并按 release 拆分。<br />
+        Crash Free Sessions / Users：Release Health sessions API，项目级。<br />
         错误：errors 数据集的事件数、影响用户、issue 数，以及当天 Top 10 issue。<br />
         数据明细支持按日期筛选、勾选曲线指标，以及导出当前筛选结果为 Excel。
       </div>
@@ -596,7 +583,6 @@
       const fr = day.failure_rate || {};
       const health = day.health || {};
       const errors = day.errors || {};
-      const releases = day.health_by_release || [];
       const sourceText = day.source === "manual-weekly"
         ? `手工周报 ${day.label || day.date}`
         : `统计日 ${day.date}（北京时间）`;
@@ -640,15 +626,6 @@
         ].map(([kind, value]) => `<td class="${vitalTone(kind, value)}">${vitalText(kind, value)}</td>`).join("");
         return `<tr><td>${label}</td>${cells}</tr>`;
       }).join("");
-
-      $("releaseBody").innerHTML = releases.length
-        ? releases.map((row) => `<tr>
-            <td class="title">${esc(row.release || "—")}</td>
-            <td>${fmtN(row.sessions)}</td>
-            <td class="${healthTone(row.crash_free_sessions)}">${fmtPct(row.crash_free_sessions, 3)}</td>
-            <td class="${healthTone(row.crash_free_users)}">${fmtPct(row.crash_free_users, 2)}</td>
-          </tr>`).join("")
-        : `<tr><td colspan="4">这一天没有版本拆分数据</td></tr>`;
 
       $("errorSummary").textContent = errors.count == null
         ? "这一天还没有错误快照"
