@@ -54,13 +54,15 @@
       color: var(--muted);
     }
     .tab.active { color: var(--text); border-color: var(--accent); background: var(--panel); }
-    main { padding: 20px 28px 40px; display: grid; gap: 20px; }
-    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    main { padding: 20px 28px 40px; display: grid; gap: 24px; }
+    #overviewView, #detailView { display: grid; gap: 24px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .card {
       background: var(--panel);
-      border: 1px solid var(--line);
+      border: 1px solid #3a4d63;
       border-radius: 12px;
-      padding: 16px;
+      padding: 18px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.18);
     }
     .card .label { color: var(--muted); font-size: 12px; }
     .card .value { font-size: 28px; font-weight: 700; margin-top: 8px; }
@@ -170,10 +172,6 @@
           </thead>
           <tbody id="frBody"></tbody>
         </table>
-      </section>
-      <section class="card" id="httpCard" hidden>
-        <h2>HTTP 请求失败率和耗时</h2>
-        <div class="sub" id="httpSummary"></div>
       </section>
       <section class="card" id="errorCard" hidden>
         <h2>错误与 Top Issue</h2>
@@ -615,7 +613,6 @@
       $("kpis").hidden = false;
       $("tables").hidden = false;
       $("extraTables").hidden = false;
-      $("httpCard").hidden = false;
       $("errorCard").hidden = false;
       $("trendCard").hidden = history.length === 0;
       const lcp = day.lcp || {};
@@ -623,7 +620,6 @@
       const fr = day.failure_rate || {};
       const health = day.health || {};
       const errors = day.errors || {};
-      const http = day.http || {};
       const sourceText = day.source === "manual-weekly"
         ? `手工周报 ${day.label || day.date}`
         : `统计日 ${day.date}（北京时间）`;
@@ -667,10 +663,6 @@
         ].map(([kind, value]) => `<td class="${vitalTone(kind, value)}">${vitalText(kind, value)}</td>`).join("");
         return `<tr><td>${label}</td>${cells}</tr>`;
       }).join("");
-
-      $("httpSummary").textContent = http.count == null
-        ? "这一天还没有 HTTP 请求数据"
-        : `请求 ${fmtN(http.count)} · 失败率 ${fmtPct(http.failure_rate)} · P75 ${fmtMsShort(http.p75_ms)}`;
 
       $("errorSummary").textContent = errors.count == null
         ? "这一天还没有错误快照"
@@ -855,7 +847,6 @@ ${body}
         $("kpis").hidden = true;
         $("tables").hidden = true;
         $("extraTables").hidden = true;
-        $("httpCard").hidden = true;
         $("errorCard").hidden = true;
         $("trendCard").hidden = true;
         $("status").hidden = false;
