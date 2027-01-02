@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T11:02:47+08:00",
+  "updated_at": "2027-01-02T11:23:59+08:00",
   "timezone": "Asia/Shanghai",
   "days": [
     {
@@ -6612,6 +6612,716 @@
         "failure_rate": 0.14306517657741624,
         "p75_ms": 403.3670654296875,
         "count": 87822301
+      },
+      "notes": []
+    },
+    {
+      "date": "2026-12-31",
+      "timezone": "Asia/Shanghai",
+      "window": {
+        "start_cst": "2026-12-31T00:00:00+08:00",
+        "end_cst": "2027-01-01T00:00:00+08:00",
+        "start_utc": "2026-12-30T16:00:00Z",
+        "end_utc": "2026-12-31T16:00:00Z"
+      },
+      "collected_at": "2027-01-02T11:22:19+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 2740.799072265625,
+          "count": 172532
+        },
+        "/": {
+          "p75_ms": 3110.36962890625,
+          "count": 31295
+        },
+        "/live/liveRoom": {
+          "p75_ms": 3421.71337890625,
+          "count": 10185
+        },
+        "/videoChat": {
+          "p75_ms": 4259.0,
+          "count": 535
+        },
+        "/homePage": {
+          "p75_ms": 2643.6259765625,
+          "count": 14350
+        },
+        "/message/list": {
+          "p75_ms": 3242.783203125,
+          "count": 16865
+        },
+        "/home": {
+          "p75_ms": 2393.922119140625,
+          "count": 7380
+        },
+        "/message/detail": {
+          "p75_ms": 2267.1904296875,
+          "count": 7390
+        }
+      },
+      "vitals": {
+        "fcp": {
+          "overall": {
+            "p75": 1375.4189453125,
+            "count": 178167
+          },
+          "/": {
+            "p75": 1439.562744140625,
+            "count": 32435
+          },
+          "/live/liveRoom": {
+            "p75": 1772.73828125,
+            "count": 11535
+          },
+          "/videoChat": {
+            "p75": 1577.3333740234375,
+            "count": 595
+          },
+          "/homePage": {
+            "p75": 1067.7386474609375,
+            "count": 14515
+          },
+          "/message/list": {
+            "p75": 1325.9176025390625,
+            "count": 17615
+          },
+          "/home": {
+            "p75": 1335.9697265625,
+            "count": 8110
+          },
+          "/message/detail": {
+            "p75": 1206.9359130859375,
+            "count": 7705
+          }
+        },
+        "cls": {
+          "overall": {
+            "p75": 0.036878954619169235,
+            "count": 77896
+          },
+          "/": {
+            "p75": 0.029792077839374542,
+            "count": 14925
+          },
+          "/live/liveRoom": {
+            "p75": 0.03604070097208023,
+            "count": 5195
+          },
+          "/videoChat": {
+            "p75": 0.00708170048892498,
+            "count": 315
+          },
+          "/homePage": {
+            "p75": 0.056094639003276825,
+            "count": 8510
+          },
+          "/message/list": {
+            "p75": 0.03193061053752899,
+            "count": 5195
+          },
+          "/home": {
+            "p75": 0.009277230128645897,
+            "count": 3160
+          },
+          "/message/detail": {
+            "p75": 0.046174049377441406,
+            "count": 3330
+          }
+        },
+        "inp": {
+          "overall": {
+            "p75": 407.3536376953125,
+            "count": 28452
+          },
+          "/": {
+            "p75": 452.5128173828125,
+            "count": 5286
+          },
+          "/live/liveRoom": {
+            "p75": 394.4000244140625,
+            "count": 2065
+          },
+          "/videoChat": {
+            "p75": 481.3333435058594,
+            "count": 439
+          },
+          "/homePage": {
+            "p75": 278.5066833496094,
+            "count": 2088
+          },
+          "/message/list": {
+            "p75": 430.4888916015625,
+            "count": 3223
+          },
+          "/home": {
+            "p75": 423.03076171875,
+            "count": 3473
+          },
+          "/message/detail": {
+            "p75": 354.9752197265625,
+            "count": 1518
+          }
+        },
+        "ttfb": {
+          "overall": {
+            "p75": 688.3984985351562,
+            "count": 123157
+          },
+          "/": {
+            "p75": 813.3458862304688,
+            "count": 20365
+          },
+          "/live/liveRoom": {
+            "p75": 857.4111328125,
+            "count": 6275
+          },
+          "/videoChat": {
+            "p75": 610.625,
+            "count": 350
+          },
+          "/homePage": {
+            "p75": 549.0355224609375,
+            "count": 8465
+          },
+          "/message/list": {
+            "p75": 796.5162963867188,
+            "count": 9480
+          },
+          "/home": {
+            "p75": 574.3980712890625,
+            "count": 5465
+          },
+          "/message/detail": {
+            "p75": 652.8817749023438,
+            "count": 4360
+          }
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.2111262245124838,
+          "count": 305836
+        },
+        "/live/liveRoom": {
+          "rate": 0.025482219073801837,
+          "count": 900628
+        },
+        "/videoChat": {
+          "rate": 0.09275064578014773,
+          "count": 66199
+        },
+        "/recharge": {
+          "rate": 0.03493013972055888,
+          "count": 23046
+        },
+        "/homePage": {
+          "rate": 0.041025375274222245,
+          "count": 463128
+        },
+        "/message/list": {
+          "rate": 0.030523707808461503,
+          "count": 392318
+        },
+        "/home": {
+          "rate": 0.03457641168835419,
+          "count": 366724
+        },
+        "/message/detail": {
+          "rate": 0.0294228023816801,
+          "count": 258473
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.998842195341103,
+        "crash_free_users": 0.9769371330819175,
+        "sessions": 9256311,
+        "users": 128605
+      },
+      "health_by_release": [
+        {
+          "release": "chamet-webapp@2026123003",
+          "sessions": 4297876,
+          "users": 69005,
+          "crash_free_sessions": 0.9990218424170451,
+          "crash_free_users": 0.9803057749438446
+        },
+        {
+          "release": "chamet-webapp@2026123103",
+          "sessions": 3187177,
+          "users": 53243,
+          "crash_free_sessions": 0.9986834744352133,
+          "crash_free_users": 0.974494299720151
+        },
+        {
+          "release": "chamet-webapp@2026122303",
+          "sessions": 1750495,
+          "users": 33320,
+          "crash_free_sessions": 0.9986803732658477,
+          "crash_free_users": 0.9847238895558224
+        },
+        {
+          "release": "chamet-webapp@2026121603",
+          "sessions": 12372,
+          "users": 433,
+          "crash_free_sessions": 0.9998383446492078,
+          "crash_free_users": 0.9953810623556582
+        },
+        {
+          "release": "chamet-webapp@2026120903",
+          "sessions": 3447,
+          "users": 178,
+          "crash_free_sessions": 0.9994197853205686,
+          "crash_free_users": 0.9943820224719101
+        },
+        {
+          "release": "chamet-webapp@2026120403",
+          "sessions": 1678,
+          "users": 46,
+          "crash_free_sessions": 0.9994040524433849,
+          "crash_free_users": 0.9782608695652174
+        },
+        {
+          "release": "chamet-webapp@2026121403",
+          "sessions": 1000,
+          "users": 65,
+          "crash_free_sessions": 1.0,
+          "crash_free_users": 1.0
+        },
+        {
+          "release": "chamet-webapp@2026112503",
+          "sessions": 666,
+          "users": 28,
+          "crash_free_sessions": 1.0,
+          "crash_free_users": 1.0
+        }
+      ],
+      "errors": {
+        "count": 3544,
+        "users": 1635,
+        "issues": 392,
+        "top": [
+          {
+            "id": "CHAMET-WEBAPP-P",
+            "title": "InvalidStateError: Failed to start the audio device",
+            "count": 878,
+            "users": 677
+          },
+          {
+            "id": "CHAMET-WEBAPP-8Y5",
+            "title": "TypeError: Illegal invocation",
+            "count": 152,
+            "users": 98
+          },
+          {
+            "id": "CHAMET-WEBAPP-8G7",
+            "title": "TypeError: Illegal invocation",
+            "count": 140,
+            "users": 86
+          },
+          {
+            "id": "CHAMET-WEBAPP-13",
+            "title": "Error: UnknownError: Attempt to open a cursor in database without an in-progress transaction",
+            "count": 121,
+            "users": 99
+          },
+          {
+            "id": "CHAMET-WEBAPP-Z1",
+            "title": "ReferenceError: Can't find variable: __firefox__",
+            "count": 97,
+            "users": 22
+          },
+          {
+            "id": "CHAMET-WEBAPP-Z2",
+            "title": "TypeError: undefined is not an object (evaluating 'window.__firefox__.reader')",
+            "count": 96,
+            "users": 24
+          },
+          {
+            "id": "CHAMET-WEBAPP-33",
+            "title": "<unknown>",
+            "count": 72,
+            "users": 72
+          },
+          {
+            "id": "CHAMET-WEBAPP-9C0",
+            "title": "TypeError: null is not an object (evaluating 'f.insertRule')",
+            "count": 69,
+            "users": 66
+          },
+          {
+            "id": "CHAMET-WEBAPP-1C",
+            "title": "SecurityError: Blocked a frame with origin \"https://webapp.chametw.com\" from accessing a cross-origin frame. Protocols, domains, and ports must match.",
+            "count": 66,
+            "users": 54
+          },
+          {
+            "id": "CHAMET-WEBAPP-12",
+            "title": "TypeError: Load failed",
+            "count": 65,
+            "users": 51
+          }
+        ]
+      },
+      "http": {
+        "failure_rate": 0.14014168265549873,
+        "p75_ms": 396.5017395019531,
+        "count": 77055868
+      },
+      "notes": []
+    },
+    {
+      "date": "2027-01-01",
+      "timezone": "Asia/Shanghai",
+      "window": {
+        "start_cst": "2027-01-01T00:00:00+08:00",
+        "end_cst": "2027-01-02T00:00:00+08:00",
+        "start_utc": "2026-12-31T16:00:00Z",
+        "end_utc": "2027-01-01T16:00:00Z"
+      },
+      "collected_at": "2027-01-02T11:23:59+08:00",
+      "project": "chamet-webapp",
+      "lcp": {
+        "overall": {
+          "p75_ms": 3077.23779296875,
+          "count": 75290
+        },
+        "/": {
+          "p75_ms": 3742.457763671875,
+          "count": 13420
+        },
+        "/live/liveRoom": {
+          "p75_ms": 3463.40625,
+          "count": 5520
+        },
+        "/videoChat": {
+          "p75_ms": 2649.5,
+          "count": 185
+        },
+        "/homePage": {
+          "p75_ms": 2614.375,
+          "count": 5155
+        },
+        "/message/list": {
+          "p75_ms": 3636.448974609375,
+          "count": 9840
+        },
+        "/home": {
+          "p75_ms": 2848.33349609375,
+          "count": 4075
+        },
+        "/message/detail": {
+          "p75_ms": 3131.0,
+          "count": 2870
+        }
+      },
+      "vitals": {
+        "fcp": {
+          "overall": {
+            "p75": 1163.958984375,
+            "count": 81205
+          },
+          "/": {
+            "p75": 1232.4462890625,
+            "count": 14940
+          },
+          "/live/liveRoom": {
+            "p75": 1388.734375,
+            "count": 5965
+          },
+          "/videoChat": {
+            "p75": 1062.625,
+            "count": 265
+          },
+          "/homePage": {
+            "p75": 931.3428344726562,
+            "count": 5610
+          },
+          "/message/list": {
+            "p75": 1158.18115234375,
+            "count": 10265
+          },
+          "/home": {
+            "p75": 1085.0416259765625,
+            "count": 4555
+          },
+          "/message/detail": {
+            "p75": 1101.625,
+            "count": 3260
+          }
+        },
+        "cls": {
+          "overall": {
+            "p75": 0.08967559039592743,
+            "count": 2840
+          },
+          "/": {
+            "p75": 0.030534345656633377,
+            "count": 235
+          },
+          "/live/liveRoom": {
+            "p75": 0.010539872571825981,
+            "count": 145
+          },
+          "/videoChat": {
+            "p75": 0.04786130040884018,
+            "count": 15
+          },
+          "/homePage": {
+            "p75": 0.07332880795001984,
+            "count": 415
+          },
+          "/message/list": {
+            "p75": 0.12471938133239746,
+            "count": 285
+          },
+          "/home": {
+            "p75": 0.0997328832745552,
+            "count": 390
+          },
+          "/message/detail": {
+            "p75": 0.10156064480543137,
+            "count": 190
+          }
+        },
+        "inp": {
+          "overall": {
+            "p75": 391.0041198730469,
+            "count": 10491
+          },
+          "/": {
+            "p75": 344.62811279296875,
+            "count": 1596
+          },
+          "/live/liveRoom": {
+            "p75": 317.44000244140625,
+            "count": 774
+          },
+          "/videoChat": {
+            "p75": 512.0,
+            "count": 156
+          },
+          "/homePage": {
+            "p75": 425.44000244140625,
+            "count": 688
+          },
+          "/message/list": {
+            "p75": 443.60784912109375,
+            "count": 1228
+          },
+          "/home": {
+            "p75": 424.942138671875,
+            "count": 1519
+          },
+          "/message/detail": {
+            "p75": 359.0,
+            "count": 554
+          }
+        },
+        "ttfb": {
+          "overall": {
+            "p75": 616.1123046875,
+            "count": 54460
+          },
+          "/": {
+            "p75": 738.5772705078125,
+            "count": 8075
+          },
+          "/live/liveRoom": {
+            "p75": 708.75,
+            "count": 2525
+          },
+          "/videoChat": {
+            "p75": 853.125,
+            "count": 155
+          },
+          "/homePage": {
+            "p75": 484.3333435058594,
+            "count": 2700
+          },
+          "/message/list": {
+            "p75": 749.361083984375,
+            "count": 4490
+          },
+          "/home": {
+            "p75": 479.0625,
+            "count": 2940
+          },
+          "/message/detail": {
+            "p75": 725.5,
+            "count": 1470
+          }
+        }
+      },
+      "failure_rate": {
+        "/": {
+          "rate": 0.19714784750152245,
+          "count": 149431
+        },
+        "/live/liveRoom": {
+          "rate": 0.03178735084615036,
+          "count": 528984
+        },
+        "/videoChat": {
+          "rate": 0.1017735829487113,
+          "count": 38566
+        },
+        "/recharge": {
+          "rate": 0.03147128245476003,
+          "count": 13981
+        },
+        "/homePage": {
+          "rate": 0.03658655871907542,
+          "count": 265808
+        },
+        "/message/list": {
+          "rate": 0.032079113482675926,
+          "count": 222263
+        },
+        "/home": {
+          "rate": 0.02989294056856373,
+          "count": 234169
+        },
+        "/message/detail": {
+          "rate": 0.02860593732121289,
+          "count": 141579
+        }
+      },
+      "health": {
+        "crash_free_sessions": 0.9987676626886964,
+        "crash_free_users": 0.9720228175874888,
+        "sessions": 9022692,
+        "users": 124816
+      },
+      "health_by_release": [
+        {
+          "release": "chamet-webapp@2026123103",
+          "sessions": 7753544,
+          "users": 110319,
+          "crash_free_sessions": 0.9987337403386116,
+          "crash_free_users": 0.9714192478176923
+        },
+        {
+          "release": "chamet-webapp@2026123003",
+          "sessions": 1206237,
+          "users": 24659,
+          "crash_free_sessions": 0.9989504550100851,
+          "crash_free_users": 0.9830893385782067
+        },
+        {
+          "release": "chamet-webapp@2026122303",
+          "sessions": 44610,
+          "users": 1688,
+          "crash_free_sessions": 0.9993723380407981,
+          "crash_free_users": 0.9928909952606635
+        },
+        {
+          "release": "chamet-webapp@2026121603",
+          "sessions": 10028,
+          "users": 362,
+          "crash_free_sessions": 0.9995013960909453,
+          "crash_free_users": 0.9917127071823204
+        },
+        {
+          "release": "chamet-webapp@2026120903",
+          "sessions": 3166,
+          "users": 137,
+          "crash_free_sessions": 1.0,
+          "crash_free_users": 1.0
+        },
+        {
+          "release": "chamet-webapp@2026121403",
+          "sessions": 1454,
+          "users": 53,
+          "crash_free_sessions": 1.0,
+          "crash_free_users": 1.0
+        },
+        {
+          "release": "chamet-webapp@2026120403",
+          "sessions": 1101,
+          "users": 38,
+          "crash_free_sessions": 1.0,
+          "crash_free_users": 1.0
+        },
+        {
+          "release": "chamet-webapp@2026112503",
+          "sessions": 811,
+          "users": 31,
+          "crash_free_sessions": 1.0,
+          "crash_free_users": 1.0
+        }
+      ],
+      "errors": {
+        "count": 4318,
+        "users": 1843,
+        "issues": 457,
+        "top": [
+          {
+            "id": "CHAMET-WEBAPP-P",
+            "title": "InvalidStateError: Failed to start the audio device",
+            "count": 972,
+            "users": 801
+          },
+          {
+            "id": "CHAMET-WEBAPP-8G7",
+            "title": "TypeError: Illegal invocation",
+            "count": 261,
+            "users": 108
+          },
+          {
+            "id": "CHAMET-WEBAPP-8Y5",
+            "title": "TypeError: Illegal invocation",
+            "count": 260,
+            "users": 102
+          },
+          {
+            "id": "CHAMET-WEBAPP-13",
+            "title": "Error: UnknownError: Attempt to open a cursor in database without an in-progress transaction",
+            "count": 157,
+            "users": 127
+          },
+          {
+            "id": "CHAMET-WEBAPP-1C",
+            "title": "SecurityError: Blocked a frame with origin \"https://webapp.chametw.com\" from accessing a cross-origin frame. Protocols, domains, and ports must match.",
+            "count": 124,
+            "users": 68
+          },
+          {
+            "id": "CHAMET-WEBAPP-12",
+            "title": "TypeError: Load failed",
+            "count": 111,
+            "users": 55
+          },
+          {
+            "id": "CHAMET-WEBAPP-33",
+            "title": "<unknown>",
+            "count": 92,
+            "users": 89
+          },
+          {
+            "id": "CHAMET-WEBAPP-9C0",
+            "title": "TypeError: null is not an object (evaluating 'f.insertRule')",
+            "count": 90,
+            "users": 86
+          },
+          {
+            "id": "CHAMET-WEBAPP-CM8",
+            "title": "Error: Script loading failed: /zego-express-player/ZegoExpressPlayer-1.5.100.js",
+            "count": 70,
+            "users": 70
+          },
+          {
+            "id": "CHAMET-WEBAPP-Z2",
+            "title": "TypeError: undefined is not an object (evaluating 'window.__firefox__.reader')",
+            "count": 70,
+            "users": 24
+          }
+        ]
+      },
+      "http": {
+        "failure_rate": 0.13505830152983414,
+        "p75_ms": 365.6134948730469,
+        "count": 43781870
       },
       "notes": []
     }
